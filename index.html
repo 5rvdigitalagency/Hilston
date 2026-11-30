@@ -83,6 +83,7 @@
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TDVPHZJJ');
   </script>
   <!-- End Google Tag Manager -->
+  <link rel="stylesheet" href="ticketing-events.css?v=1">
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -171,6 +172,14 @@
         <a href="event" class="hero-label">Corporate &amp; Group Events</a>
       </div>
     </article>
+  </section>
+
+  <!-- Ticketing CMS discovery: automatically populated from published events. No change to the existing hero. -->
+  <section class="hp-feed-home" aria-label="Upcoming events" hidden>
+    <div class="hp-feed-home-inner">
+      <div class="hp-feed-heading"><h2>Coming up at Hilston Park</h2><a href="/event#ticketed-events">Explore all events</a></div>
+      <div class="hp-feed-scroll" data-ticketing-home role="region" aria-label="Upcoming events — scroll horizontally" tabindex="0"></div>
+    </div>
   </section>
 
   <!-- ===== STATS BAR ===== -->
@@ -897,5 +906,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+  <script src="ticketing-events.js?v=1" defer></script>
 </body>
 </html>
