@@ -774,6 +774,7 @@
 .hp-event-nav button:disabled{opacity:.35;cursor:default}
 .hp-event-nav button:focus-visible,#hp-event-book:focus-visible{outline:2px solid white;outline-offset:4px}
 @media(max-width:760px){.hp-events{width:calc(100% - 32px);padding:40px 0}.hp-event-banner{min-height:500px}.hp-event-header{padding:20px 16px;flex-direction:column;align-items:center;text-align:center;gap:12px}.hp-event-timing{flex-direction:column;gap:10px}.hp-event-copy{padding:40px 18px 0}.hp-event-copy h3{font-size:clamp(32px,8vw,56px)}#hp-event-book{min-width:0;width:auto;max-width:100%;margin-top:24px}.hp-event-nav{margin:18px auto 20px}}
+ .hp-event-facts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:16px;color:white}.hp-event-facts span:empty{display:none}
 </style>
 </head>
 <body>
@@ -951,7 +952,7 @@
     <div class="hp-event-header"><span id="hp-event-name"></span><div class="hp-event-timing"><time id="hp-event-date"></time><div class="hp-event-count" id="hp-event-count" aria-label="Time until event starts">
       <div><strong data-count="days">00</strong><small>DAYS</small></div><div><strong data-count="hours">00</strong><small>HOURS</small></div><div><strong data-count="minutes">00</strong><small>MIN</small></div><div><strong data-count="seconds">00</strong><small>SEC</small></div>
     </div></div></div>
-    <div class="hp-event-copy"><h3 id="hp-event-title"></h3><p id="hp-event-description"></p><a id="hp-event-book">Discover the experience</a></div>
+    <div class="hp-event-copy"><h3 id="hp-event-title"></h3><p id="hp-event-description"></p><div class="hp-event-facts" id="hp-event-facts"></div><a id="hp-event-book">Discover the experience</a></div>
     <nav class="hp-event-nav" aria-label="Event slides"><button type="button" id="hp-event-prev" aria-label="Previous event">‹</button><span id="hp-event-index" aria-live="polite"></span><button type="button" id="hp-event-next" aria-label="Next event">›</button></nav>
   </article>
 </section>
@@ -1994,9 +1995,9 @@ let events=[],index=0,timer;
 const fmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'});
 function dates(e){const start=new Date(e.startsAt),end=new Date(e.endsAt||e.startsAt);return fmt.format(start)===fmt.format(end)?fmt.format(start):fmt.formatRange(start,end)}
 function tick(){if(!events.length)return;const seconds=Math.max(0,Math.floor((Date.parse(events[index].startsAt)-Date.now())/1000));by('hp-event-count').hidden=seconds===0;const parts=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];banner.querySelectorAll('[data-count]').forEach((el,i)=>el.textContent=String(parts[i]).padStart(2,'0'))}
-function render(){const e=events[index];if(!e)return;by('hp-event-name').textContent=e.title;by('hp-event-title').textContent=e.title;by('hp-event-description').textContent=e.description||'';by('hp-event-date').textContent=dates(e);by('hp-event-date').dateTime=e.startsAt;
+function render(){const e=events[index];if(!e)return;by('hp-event-name').textContent=e.title;by('hp-event-title').textContent=e.title;by('hp-event-description').textContent=(e.description||'').split(/\n\s*\n/)[0];by('hp-event-date').textContent=dates(e);by('hp-event-date').dateTime=e.startsAt;
 photo.hidden=true;photo.removeAttribute('src');if(e.imageUrl){photo.onload=()=>{photo.hidden=false};photo.onerror=()=>{photo.hidden=true};photo.src=e.imageUrl}
-book.href=e.bookingUrl;book.textContent=e.soldOut?'View event — sold out':'Discover the experience';by('hp-event-index').textContent=(index+1)+' OF '+events.length;prev.disabled=next.disabled=events.length<2;tick();clearInterval(timer);timer=setInterval(tick,1000)}
+by('hp-event-facts').textContent=[e.venue,Number.isInteger(e.fromPrice)?'From '+new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(e.fromPrice/100):'',e.soldOut?'Sold out':Number.isFinite(e.remaining)?e.remaining+' remaining':''].filter(Boolean).join(' · ');book.href=e.bookingUrl;book.textContent=e.soldOut?'View event — sold out':'Discover the experience';by('hp-event-index').textContent=(index+1)+' OF '+events.length;prev.disabled=next.disabled=events.length<2;banner.querySelector('.hp-event-nav').hidden=events.length<2;tick();clearInterval(timer);timer=setInterval(tick,1000)}
 function move(delta){if(events.length<2)return;index=(index+delta+events.length)%events.length;render()}
 prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));banner.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
 fetch('/api/staging-event-catalogue',{headers:{Accept:'application/json'},cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(body=>{events=Array.isArray(body.events)?body.events:[];if(!events.length){status.textContent='No upcoming ticketed events at the moment.';return}render();status.hidden=true;banner.hidden=false}).catch(()=>{status.textContent='Upcoming events are temporarily unavailable. Please check back soon.'});
