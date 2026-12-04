@@ -13,6 +13,6 @@ module.exports = async function(req,res) {
       try{if(typeof e.image==='string'&&e.image){const u=new URL(e.image,ORIGIN);if(u.protocol==='https:')imageUrl=u.href;}}catch{}
       const slug=e.title.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100)+'-'+e.id; const remaining=Number(e.capacity)>0&&Number.isFinite(Number(e.issuedCount))?Math.max(0,Number(e.capacity)-Number(e.issuedCount)):null; return {id:e.id,slug,title:e.title,description:String(e.description||''),startsAt:e.startsAt,endsAt:e.endsAt||null,imageUrl,venue:typeof e.venue==='string'?e.venue:'',fromPrice:Number.isInteger(e.fromPrice)?e.fromPrice:null,remaining,soldOut:remaining===0,bookingUrl:'/event/'+slug};
     }).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt));
-    const unique=[...new Map(events.map(e=>[e.slug,e])).values()];return res.status(200).json({events:unique});
+    const unique=[...new Map(events.map(e=>[e.id.toLowerCase(),e])).values()];return res.status(200).json({events:unique});
   }catch(e){return res.status(503).json({events:[],error:'Event listings temporarily unavailable'});}
 };
