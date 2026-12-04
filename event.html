@@ -749,6 +749,32 @@
   <link rel="stylesheet" href="accessibility.css?v=3">
   <meta name="google-site-verification" content="d1Lclo9uQ-yswl719z2Ui3SdWc_IwVWOwwy4LAWjmsA" />
   <meta name="msvalidate.01" content="32CE480F983651B6253AEE1265C5A404" />
+<style>
+.hp-events{max-width:1440px;margin:0 auto;padding:64px 0;text-align:center;width:calc(100% - 80px)}
+.hp-events>h2{margin:0 0 30px}
+.hp-event-banner{position:relative;isolation:isolate;overflow:hidden;min-height:551px;background:#303c2d;color:#fff;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+.hp-event-banner[hidden],.hp-event-photo[hidden],#hp-event-status[hidden],.hp-event-nav[hidden],#hp-event-count[hidden]{display:none!important}
+.hp-event-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.hp-event-banner:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(102,102,102,.6),rgba(0,0,0,.6) 66%)}
+.hp-event-header{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:80px;padding:15px 48px;text-align:left}
+#hp-event-name{font-family:var(--font-serif),Georgia,serif;font-size:27px;letter-spacing:.54px;line-height:1.2}
+.hp-event-timing{display:flex;align-items:center;gap:24px}
+#hp-event-date{font-family:var(--font-sans),Arial,sans-serif;font-size:15px}
+.hp-event-count{display:flex;gap:6px;flex-shrink:0}
+.hp-event-count>div{width:58px;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff1e0;color:#261a4d;border:1px solid rgba(38,26,77,.25);border-radius:4px}
+.hp-event-count strong{font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.hp-event-count small{color:#736b8c;font-size:8px;letter-spacing:.48px;line-height:1.2}
+.hp-event-copy{margin:auto auto 0;padding:70px 30px 0;max-width:1120px;width:100%}
+.hp-event-copy h3{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:clamp(38px,6vw,86px);line-height:1.06;letter-spacing:.02em;color:#fff;margin:0 0 6px;overflow-wrap:anywhere}
+.hp-event-copy p{font-family:var(--font-sans),Arial,sans-serif;font-size:clamp(16px,2vw,24px);line-height:1.4;letter-spacing:.02em;color:#fff;margin:0 auto;max-width:1049px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#hp-event-book{display:inline-flex;align-items:center;justify-content:center;background:#3c7a6c;color:#fff;min-width:275px;min-height:44px;padding:14px 30px;margin:36px auto 0;text-decoration:none;font-size:16px;line-height:1.1}
+#hp-event-book:hover{background:#285b51}
+.hp-event-nav{display:flex;align-items:center;justify-content:center;gap:15px;margin:28px auto 30px;color:#fff;font-size:20px}
+.hp-event-nav button{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;color:#fff;font-size:32px;line-height:1;cursor:pointer}
+.hp-event-nav button:disabled{opacity:.35;cursor:default}
+.hp-event-nav button:focus-visible,#hp-event-book:focus-visible{outline:2px solid white;outline-offset:4px}
+@media(max-width:760px){.hp-events{width:calc(100% - 32px);padding:40px 0}.hp-event-banner{min-height:500px}.hp-event-header{padding:20px 16px;flex-direction:column;align-items:center;text-align:center;gap:12px}.hp-event-timing{flex-direction:column;gap:10px}.hp-event-copy{padding:40px 18px 0}.hp-event-copy h3{font-size:clamp(32px,8vw,56px)}#hp-event-book{min-width:0;width:auto;max-width:100%;margin-top:24px}.hp-event-nav{margin:18px auto 20px}}
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -917,242 +943,17 @@
 
 
 <!-- UPCOMING EVENTS -->
-<section class="whats-on" id="whatsOn" aria-labelledby="whatsOnHeading">
-
-  <div class="whats-on-header">
-    <h2 class="heading-display" id="whatsOnHeading">
-      Upcoming Events at Hilston Park
-    </h2>
-
-    <p>
-      Check out upcoming events at Hilston Park, with dates, ticket prices,
-      accommodation details and information about each event.
-    </p>
-  </div>
-
-  <div class="whats-on-grid">
-
-    <!-- TRAITORS WEEKEND -->
-    <article class="whats-on-card">
-
-      <div class="whats-on-card-media">
-        <img class="whats-on-card-image"
-             src="images/event-hero.jpg"
-             alt="Traitors Weekend event at Hilston Park">
-      </div>
-
-      <div class="whats-on-date">
-        13–15 November 2026
-      </div>
-
-      <h3>Traitors Weekend</h3>
-
-      <p>
-        Be part of a Traitors-themed weekend at Hilston Park, where
-        unexpected twists and challenges put your suspicions to the test.
-      </p>
-
-      <div class="whats-on-meta">
-        <span class="whats-on-tag">13–15 November 2026</span>
-        <span class="whats-on-tag">Near Monmouth, Wales</span>
-      </div>
-
-      <div class="whats-on-event-details">
-
-        <h4>Ticket Price</h4>
-        <p>
-          £45 per person or £160 for a group of four.
-        </p>
-
-        <h4>What's Included</h4>
-
-        <ul class="accom-list">
-          <li>
-            Traitors-themed games and group challenges. The full programme
-            will be confirmed before booking.
-          </li>
-          <li>
-            On-site accommodation in the Manor House and Courtyard Rooms.
-            Availability and prices for this event need confirmation.
-          </li>
-          <li>
-            Catering can be arranged at Hilston Park. Details of meals
-            and refreshments included in the ticket price need confirmation.
-          </li>
-          <li>
-            <strong>Venue:</strong> Hilston Park, near Monmouth, Wales.
-          </li>
-        </ul>
-
-        <h4>Booking Information</h4>
-
-        <ul class="accom-list">
-          <li><strong>Date:</strong> 13–15 November 2026</li>
-          <li><strong>Venue:</strong> Hilston Park, near Monmouth, Wales</li>
-          <li>
-            <strong>Terms and Conditions:</strong>
-            <a href="/terms"
-               target="_blank"
-               rel="noopener">
-              View terms and conditions
-            </a>
-          </li>
-          <li>
-            <strong>Cancellation Policy:</strong>
-            <a href="/"
-               target="_blank"
-               rel="noopener">
-              View cancellation policy
-            </a>
-          </li>
-        </ul>
-
-      </div>
-
-      <a href="javascript:void(0)"
-         class="btn-pill whats-on-book"
-         data-booking-type="event">
-        BOOK NOW
-      </a>
-
-    </article>
-
-  </div>
-</section>
-
-
-
-<section class="twe-events" id="upcoming-events">
-  <div class="twe-container">
-
-    <div class="twe-heading">
-      <span class="twe-eyebrow">Discover What's Happening</span>
-      <h2>Upcoming Events at Hilston Park</h2>
-      <p>
-        Check out upcoming events at Hilston Park, with dates, ticket prices,
-        accommodation details and information about each event.
-      </p>
-    </div>
-
-    <div class="twe-event-card">
-
-      <div class="twe-event-content">
-
-        <div class="twe-event-meta">
-          <span>📅 13–15 November 2026</span>
-          <span>📍 Hilston Park, Wales</span>
-        </div>
-
-        <h3>Traitors Weekend</h3>
-
-        <p class="twe-event-intro">
-          Be part of a Traitors-themed weekend at Hilston Park, where
-          unexpected twists and challenges put your suspicions to the test.
-        </p>
-
-        <div class="twe-ticket-pricing">
-          <div class="twe-price-item">
-            <span class="twe-price-label">Individual Ticket</span>
-            <strong>£45 <small>/ person</small></strong>
-          </div>
-
-          <div class="twe-price-divider"></div>
-
-          <div class="twe-price-item">
-            <span class="twe-price-label">Group Ticket</span>
-            <strong>£160 <small>/ four people</small></strong>
-          </div>
-        </div>
-
-        <div class="twe-included">
-          <h4>What's Included</h4>
-
-          <ul>
-            <li>
-              <span class="twe-check">✓</span>
-              <div>
-                <strong>Traitors-Themed Games</strong>
-                <p>
-                  Take part in themed games and group challenges.
-                  The full programme will be confirmed before booking.
-                </p>
-              </div>
-            </li>
-
-            <li>
-              <span class="twe-check">✓</span>
-              <div>
-                <strong>On-Site Accommodation</strong>
-                <p>
-                  Stay at the Manor House or Courtyard Rooms.
-                  Availability and prices for this event need confirmation.
-                </p>
-              </div>
-            </li>
-
-            <li>
-              <span class="twe-check">✓</span>
-              <div>
-                <strong>Catering Options</strong>
-                <p>
-                  Catering can be arranged at Hilston Park. Details of meals
-                  and refreshments included in the ticket price need confirmation.
-                </p>
-              </div>
-            </li>
-
-            <li>
-              <span class="twe-check">✓</span>
-              <div>
-                <strong>Event Venue</strong>
-                <p>Hilston Park, near Monmouth, Wales.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="twe-booking-info">
-          <h4>Booking Information</h4>
-
-          <div class="twe-booking-row">
-            <span>Date</span>
-            <strong>13–15 November 2026</strong>
-          </div>
-
-          <div class="twe-booking-row">
-            <span>Venue</span>
-            <strong>Hilston Park, near Monmouth, Wales</strong>
-          </div>
-
-          <div class="twe-booking-links">
-            <a href="/terms"
-               target="_blank" rel="noopener noreferrer">
-              Terms and Conditions ↗
-            </a>
-
-            <a href="/terms"
-               target="_blank" rel="noopener noreferrer">
-              Cancellation Policy ↗
-            </a>
-          </div>
-        </div>
-
-        <div class="twe-event-footer">
-             <a href="javascript:void(0)"
-           class="btn-pill"
-           data-booking-type="event">
-          
-            Enquire About This Event <span>→</span>
-          </a>
-          <span class="twe-footer-note">
-            Get in touch for booking and accommodation details.
-          </span>
-        </div>
-
-      </div>
-    </div>
-
-  </div>
+<section id="upcoming-events" class="hp-events" aria-labelledby="hp-events-heading">
+  <h2 id="hp-events-heading" class="heading-display">Upcoming Events at Hilston Park</h2>
+  <p id="hp-event-status" role="status">Loading upcoming events…</p>
+  <article class="hp-event-banner" id="hp-event-banner" hidden aria-roledescription="carousel" aria-label="Upcoming events">
+    <img class="hp-event-photo" id="hp-event-photo" alt="" hidden>
+    <div class="hp-event-header"><span id="hp-event-name"></span><div class="hp-event-timing"><time id="hp-event-date"></time><div class="hp-event-count" id="hp-event-count" aria-label="Time until event starts">
+      <div><strong data-count="days">00</strong><small>DAYS</small></div><div><strong data-count="hours">00</strong><small>HOURS</small></div><div><strong data-count="minutes">00</strong><small>MIN</small></div><div><strong data-count="seconds">00</strong><small>SEC</small></div>
+    </div></div></div>
+    <div class="hp-event-copy"><h3 id="hp-event-title"></h3><p id="hp-event-description"></p><a id="hp-event-book">Discover the experience</a></div>
+    <nav class="hp-event-nav" aria-label="Event slides"><button type="button" id="hp-event-prev" aria-label="Previous event">‹</button><span id="hp-event-index" aria-live="polite"></span><button type="button" id="hp-event-next" aria-label="Next event">›</button></nav>
+  </article>
 </section>
 
 
@@ -2185,5 +1986,22 @@
 
   <script src="accessibility.js?v=2"></script>
 
+<script>
+(function(){
+const by=id=>document.getElementById(id),banner=by('hp-event-banner'),status=by('hp-event-status'),photo=by('hp-event-photo'),prev=by('hp-event-prev'),next=by('hp-event-next'),book=by('hp-event-book');
+if(!banner)return;
+let events=[],index=0,timer;
+const fmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'});
+function dates(e){const start=new Date(e.startsAt),end=new Date(e.endsAt||e.startsAt);return fmt.format(start)===fmt.format(end)?fmt.format(start):fmt.formatRange(start,end)}
+function tick(){if(!events.length)return;const seconds=Math.max(0,Math.floor((Date.parse(events[index].startsAt)-Date.now())/1000));by('hp-event-count').hidden=seconds===0;const parts=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];banner.querySelectorAll('[data-count]').forEach((el,i)=>el.textContent=String(parts[i]).padStart(2,'0'))}
+function render(){const e=events[index];if(!e)return;by('hp-event-name').textContent=e.title;by('hp-event-title').textContent=e.title;by('hp-event-description').textContent=e.description||'';by('hp-event-date').textContent=dates(e);by('hp-event-date').dateTime=e.startsAt;
+photo.hidden=true;photo.removeAttribute('src');if(e.imageUrl){photo.onload=()=>{photo.hidden=false};photo.onerror=()=>{photo.hidden=true};photo.src=e.imageUrl}
+book.href=e.bookingUrl;book.textContent=e.soldOut?'View event — sold out':'Discover the experience';by('hp-event-index').textContent=(index+1)+' OF '+events.length;prev.disabled=next.disabled=events.length<2;tick();clearInterval(timer);timer=setInterval(tick,1000)}
+function move(delta){if(events.length<2)return;index=(index+delta+events.length)%events.length;render()}
+prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));banner.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
+fetch('/api/staging-event-catalogue',{headers:{Accept:'application/json'},cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(body=>{events=Array.isArray(body.events)?body.events:[];if(!events.length){status.textContent='No upcoming ticketed events at the moment.';return}render();status.hidden=true;banner.hidden=false}).catch(()=>{status.textContent='Upcoming events are temporarily unavailable. Please check back soon.'});
+window.addEventListener('pagehide',()=>clearInterval(timer));
+})();
+</script>
 </body>
 </html>
