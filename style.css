@@ -11,25 +11,25 @@
 @font-face {
 	font-family:"HelveticaNeue";src:url(fonts/HelveticaNeue.ttc) format("truetype");font-display:swap;
 } */
+/* ----- FONTS ----- */
 @font-face {
-  font-family: 'Helvetica Neue';
-  src: url('fonts/HelveticaNeue-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
+  font-family: "Bodoni72";
+  src: url("fonts/Bodoni72.ttc") format("truetype");
   font-display: swap;
 }
 @font-face {
-  font-family: 'Bodoni72';
-  src: url('fonts/Bodoni72-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
+  font-family: "DartyZhedant";
+  src: url("fonts/DartyZhedant.ttf") format("truetype");
   font-display: swap;
 }
 @font-face {
-  font-family: 'DartyZhedant';
-  src: url('fonts/DartyZhedant.woff2') format('woff2');
+  font-family: "HelveticaNeue";
+  src: url("fonts/HelveticaNeue.ttc") format("truetype");
   font-display: swap;
 }
+
+/* ----- VARIABLES ----- */
+
 :root {
 	--teal: #3c7a6c;
 	--teal-dark: #2f6358;

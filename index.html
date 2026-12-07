@@ -27,8 +27,9 @@
         href="images/hp-hero-schools.webp"
         imagesrcset="images/hp-hero-schools-768.webp 768w, images/hp-hero-schools.webp 1280w"
         imagesizes="(max-width: 880px) 100vw, 33vw">
-          <link rel="preload" href="fonts/HelveticaNeue-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Bodoni72-Regular.woff2" as="font" type="font/woff2" crossorigin>
+          <link rel="preload" href="fonts/Bodoni72-Book.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/DartyZhedant.ttf" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -460,11 +461,10 @@
   </section>
 
 
+<!-- ============ HILSTON PARK SOCIAL SECTION ============ -->
 <section class="hp-social-section" id="life-at-hilston">
-
   <div class="hp-social-container">
 
-    <!-- Section heading -->
     <div class="hp-social-heading">
       <span class="hp-social-eyebrow">FOLLOW OUR JOURNEY</span>
       <h2 class="heading-display">
@@ -472,47 +472,344 @@
       </h2>
     </div>
 
-    <!-- Social filters -->
     <div class="hp-social-tabs" role="group" aria-label="Filter social media posts">
-      <button class="hp-tab active" data-filter="all">All Posts</button>
-      <button class="hp-tab" data-filter="instagram">Instagram</button>
-      <button class="hp-tab" data-filter="facebook">Facebook</button>
-      <button class="hp-tab" data-filter="tiktok">TikTok</button>
-      <button class="hp-tab" data-filter="youtube">YouTube</button>
+      <button class="hp-tab active" data-filter="all" aria-pressed="true">All Posts</button>
+      <button class="hp-tab" data-filter="instagram" aria-pressed="false">Instagram</button>
+      <button class="hp-tab" data-filter="facebook" aria-pressed="false">Facebook</button>
+      <button class="hp-tab" data-filter="tiktok" aria-pressed="false">TikTok</button>
+      <button class="hp-tab" data-filter="youtube" aria-pressed="false">YouTube</button>
     </div>
 
-    <!-- Social cards -->
     <div class="hp-social-grid" id="hpSocialGrid"></div>
 
-    <!-- Load more -->
     <div class="hp-load-more-wrap">
-      <button class="hp-load-more btn-pill" id="hpLoadMore">
-        Load More
-      </button>
+      <button class="hp-load-more btn-pill" id="hpLoadMore" type="button" hidden>Load More</button>
     </div>
 
-    <!-- Follow links -->
     <div class="hp-social-follow">
       <p>Stay connected with us</p>
-
       <div class="hp-follow-links">
-        <a href="https://www.instagram.com/hilstonparkofficial/"
-           target="_blank" rel="noopener noreferrer">Instagram</a>
-
-        <a href="https://www.facebook.com/hilstonparkofficial"
-           target="_blank" rel="noopener noreferrer">Facebook</a>
-
-        <a href="https://www.tiktok.com/@hilston.park"
-           target="_blank" rel="noopener noreferrer">TikTok</a>
-
-        <a href="https://www.youtube.com/@HilstonPark"
-           target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.instagram.com/hilstonparkofficial/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/hilstonparkofficial" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.tiktok.com/@hilston.park" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.youtube.com/@HilstonPark" target="_blank" rel="noopener noreferrer">YouTube</a>
       </div>
     </div>
 
   </div>
-
 </section>
+
+
+<!-- ============ SOCIAL SECTION CSS ============ -->
+<style>
+
+#hpSocialGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#hpSocialGrid > * { min-width: 0; }
+
+/* CARD */
+#hpSocialGrid .hp-social-card {
+  display: block;
+  color: inherit;
+  font-family: inherit;
+}
+
+/* IMAGE */
+#hpSocialGrid .hp-social-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #111;
+}
+
+#hpSocialGrid .hp-social-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+#hpSocialGrid .hp-social-card:hover .hp-social-image-wrap img {
+  transform: scale(1.04);
+}
+
+/* PLAY BUTTON (clickable link, top-left) */
+#hpSocialGrid .hp-social-play {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-weight: 400;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#hpSocialGrid .hp-social-play:hover {
+  transform: scale(1.12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+#hpSocialGrid .hp-social-play:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+#hpSocialGrid .hp-social-play svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  margin-left: 1px; /* optically centres the triangle */
+}
+
+/* PLATFORM ICON + NAME */
+#hpSocialGrid .hp-social-platform-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  font-family: inherit;
+}
+
+#hpSocialGrid .hp-social-platform-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+#hpSocialGrid .hp-social-platform-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+#hpSocialGrid .hp-social-platform-name {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+}
+
+/* LOAD MORE: make sure hidden state really hides the button and its wrapper */
+.hp-load-more[hidden],
+.hp-load-more-wrap:has(.hp-load-more[hidden]) {
+  display: none !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  #hpSocialGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  #hpSocialGrid { gap: 12px; }
+
+  #hpSocialGrid .hp-social-play {
+    top: 9px;
+    left: 9px;
+    width: 32px;
+    height: 32px;
+  }
+}
+</style>
+
+
+<!-- ============ SOCIAL POSTS JAVASCRIPT ============ -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const grid = document.getElementById("hpSocialGrid");
+  if (!grid) return;
+
+  const loadMoreBtn = document.getElementById("hpLoadMore");
+  const tabs = document.querySelectorAll(".hp-tab");
+
+  /* ---------- PLATFORM DATA (url + label defined once) ---------- */
+  const platforms = {
+    instagram: { label: "Instagram", url: "https://www.instagram.com/hilstonparkofficial/" },
+    facebook:  { label: "Facebook",  url: "https://www.facebook.com/hilstonparkofficial" },
+    tiktok:    { label: "TikTok",    url: "https://www.tiktok.com/@hilston.park" },
+    youtube:   { label: "YouTube",   url: "https://www.youtube.com/@HilstonPark" }
+  };
+
+  /* ---------- POSTS (just platform + image; add `url` to override) ---------- */
+  const base = "https://hilstonpark.com/images/gallery/";
+
+  const hpSocialPosts = [
+    { platform: "instagram", image: base + "5rv02864.jpg" },
+    { platform: "instagram", image: base + "5rv02899.jpg" },
+    { platform: "instagram", image: base + "gopr0170.jpg" },
+
+    { platform: "facebook", image: base + "5rv02928.jpg" },
+    { platform: "facebook", image: base + "5rv02984.jpg" },
+    { platform: "facebook", image: base + "5rv03009.jpg" },
+
+    { platform: "tiktok", image: base + "canoeing-on-river-wye.jpg" },
+    { platform: "tiktok", image: base + "5rv03029.jpg" },
+    { platform: "tiktok", image: base + "20230517_100742.jpg" },
+
+    { platform: "youtube", image: base + "5rv03031.jpg" },
+    { platform: "youtube", image: base + "img_8070.jpg" },
+    { platform: "youtube", image: base + "img_8082.jpg" }
+  ];
+
+  const postsPerLoad = 6;
+  let activeFilter = "all";
+  let visibleCount = postsPerLoad;
+
+  /* ---------- ICONS ---------- */
+  const platformIcons = {
+    instagram: `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="18" cy="6" r="1.2" fill="currentColor"/>
+      </svg>`,
+    facebook: `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.5 1.6-1.5h1.7V3.3C16 3.1 15.1 3 14.1 3c-2.8 0-4.6 1.7-4.6 4.8v2H7v3.2h2.5v8z"/>
+      </svg>`,
+    tiktok: `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M19.6 8.1a7 7 0 0 1-4.3-1.5v8.1a5.8 5.8 0 1 1-5-5.7v3.1a2.7 2.7 0 1 0 1.9 2.6V2h3.1a4.3 4.3 0 0 0 4.3 4.3z"/>
+      </svg>`,
+    youtube: `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1C.5 9 .5 12 .5 12s0 3 .5 4.9a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.9.5-4.9s0-3-.5-4.9z"/>
+        <path fill="#111" d="m9.5 15.5 6-3.5-6-3.5z"/>
+      </svg>`
+  };
+
+  const playIcon = `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 5v14l11-7z"/>
+    </svg>`;
+
+  /* ---------- CREATE CARD ---------- */
+  function createCard(post) {
+    const info = platforms[post.platform];
+    if (!info) return null;
+
+    const url = post.url || info.url;
+
+    const card = document.createElement("div");
+    card.className = "hp-social-card";
+
+    // Image
+    const imageWrap = document.createElement("div");
+    imageWrap.className = "hp-social-image-wrap";
+
+    const image = document.createElement("img");
+    image.src = post.image;
+    image.alt = "Hilston Park on " + info.label;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", function () {
+      image.style.visibility = "hidden"; // keeps dark placeholder, no broken icon
+    });
+
+    // Play button = the link
+    const play = document.createElement("a");
+    play.className = "hp-social-play";
+    play.href = url;
+    play.target = "_blank";
+    play.rel = "noopener noreferrer";
+    play.setAttribute("aria-label", "Watch on " + info.label + " (opens in a new tab)");
+    play.innerHTML = playIcon;
+
+    imageWrap.append(image, play);
+
+    // Icon + name
+    const platformInfo = document.createElement("div");
+    platformInfo.className = "hp-social-platform-info";
+
+    const icon = document.createElement("span");
+    icon.className = "hp-social-platform-icon";
+    icon.innerHTML = platformIcons[post.platform] || "";
+
+    const name = document.createElement("span");
+    name.className = "hp-social-platform-name";
+    name.textContent = info.label;
+
+    platformInfo.append(icon, name);
+    card.append(imageWrap, platformInfo);
+
+    return card;
+  }
+
+  /* ---------- RENDER ---------- */
+  function renderPosts() {
+    const filtered = hpSocialPosts.filter(function (post) {
+      return activeFilter === "all" || post.platform === activeFilter;
+    });
+
+    const fragment = document.createDocumentFragment();
+    filtered.slice(0, visibleCount).forEach(function (post) {
+      const card = createCard(post);
+      if (card) fragment.appendChild(card);
+    });
+
+    grid.replaceChildren(fragment);
+
+    if (loadMoreBtn) {
+      const hasMore = visibleCount < filtered.length;
+      loadMoreBtn.hidden = !hasMore;
+      loadMoreBtn.style.display = hasMore ? "" : "none";
+      loadMoreBtn.parentElement.style.display = hasMore ? "" : "none";
+    }
+  }
+
+  /* ---------- FILTER TABS ---------- */
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (item) {
+        const isActive = item === tab;
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+
+      activeFilter = tab.dataset.filter || "all";
+      visibleCount = postsPerLoad;
+      renderPosts();
+    });
+  });
+
+  /* ---------- LOAD MORE ---------- */
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", function () {
+      visibleCount += postsPerLoad;
+      renderPosts();
+    });
+  }
+
+  renderPosts();
+});
+</script>
+
+
+
 
   <!-- ===== FAQ ===== -->
   <section class="faq">
@@ -623,226 +920,7 @@
 <script src="script.js" defer></script>
 
   <script src="accessibility.js?v=2" defer></script>
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
 
-  /* =================================
-     EDIT YOUR SOCIAL POSTS HERE
-  ================================= */
-
-  const hpSocialPosts = [
-
-
-
-    // INSTAGRAM – 3 POSTS
-
-{
-    title: "Curriculum-linked outdoor education for ages 8–18",
-    category: "Schools & Youth Groups",
-    platform: "instagram",
-    image: "https://hilstonpark.com/images/gallery/5rv02864.jpg",
-    url: "https://www.instagram.com/hilstonparkofficial/"
-},
-{
-    title: "Historic estate stays set across 60 acres of Welsh countryside",
-    category: "Private Stays & Accommodation",
-    platform: "instagram",
-    image: "https://hilstonpark.com/images/gallery/5rv02899.jpg",
-    url: "https://www.instagram.com/hilstonparkofficial/"
-},
-{
-    title: "Team retreats designed to deliver real results beyond the office",
-    category: "Corporate & Group Events",
-    platform: "instagram",
-    image: "https://hilstonpark.com/images/gallery/gopr0170.jpg",
-    url: "https://www.instagram.com/hilstonparkofficial/"
-},
-
-
-    // FACEBOOK – 3 POSTS
-    {
-        title: "Team Activities",
-        platform: "facebook",
-        image: "https://hilstonpark.com/images/gallery/5rv02928.jpg",
-        url: "https://www.facebook.com/hilstonparkofficial"
-    },
-    {
-        title: "Group Experiences",
-        platform: "facebook",
-        image: "https://hilstonpark.com/images/gallery/5rv02984.jpg",
-        url: "https://www.facebook.com/hilstonparkofficial"
-    },
-    {
-        title: "Outdoor Challenges",
-        platform: "facebook",
-        image: "https://hilstonpark.com/images/gallery/5rv03009.jpg",
-        url: "https://www.facebook.com/hilstonparkofficial"
-    },
-
-    // TIKTOK – 3 POSTS
-    {
-        title: "Canoeing on the River Wye",
-        platform: "tiktok",
-        image: "https://hilstonpark.com/images/gallery/canoeing-on-river-wye.jpg",
-        url: "https://www.tiktok.com/@hilston.park"
-    },
-    {
-        title: "Adventure Activities",
-        platform: "tiktok",
-        image: "https://hilstonpark.com/images/gallery/5rv03029.jpg",
-        url: "https://www.tiktok.com/@hilston.park"
-    },
-    {
-        title: "Team Building Adventures",
-        platform: "tiktok",
-        image: "https://hilstonpark.com/images/gallery/20230517_100742.jpg",
-        url: "https://www.tiktok.com/@hilston.park"
-    },
-
-    // YOUTUBE – 3 POSTS
-    {
-        title: "Discover Hilston Park",
-        platform: "youtube",
-        image: "https://hilstonpark.com/images/gallery/5rv03031.jpg",
-        url: "https://www.youtube.com/@HilstonPark"
-    },
-    {
-        title: "Explore the Estate",
-        platform: "youtube",
-        image: "https://hilstonpark.com/images/gallery/img_8070.jpg",
-        url: "https://www.youtube.com/@HilstonPark"
-    },
-    {
-        title: "Outdoor Experiences",
-        platform: "youtube",
-        image: "https://hilstonpark.com/images/gallery/img_8082.jpg",
-        url: "https://www.youtube.com/@HilstonPark"
-    }
-
-
-  ];
-
-  /* =================================
-     GRID SETTINGS
-  ================================= */
-
-  const grid = document.getElementById("hpSocialGrid");
-  const loadMoreBtn = document.getElementById("hpLoadMore");
-  const tabs = document.querySelectorAll(".hp-tab");
-
-  const postsPerLoad = 6;
-
-  let activeFilter = "all";
-  let visibleCount = postsPerLoad;
-
-  /* =================================
-     DISPLAY POSTS
-  ================================= */
-
-
-function renderPosts() {
-
-  grid.innerHTML = "";
-
-  const filteredPosts = hpSocialPosts.filter(function(post) {
-    return activeFilter === "all" ||
-           post.platform === activeFilter;
-  });
-
-  const postsToShow = filteredPosts.slice(0, visibleCount);
-
-  postsToShow.forEach(function(post, index) {
-
-    const card = document.createElement("a");
-
-    card.className = "hp-social-card";
-    card.href = post.url;
-    card.target = "_blank";
-    card.rel = "noopener noreferrer";
-
-    card.setAttribute(
-      "aria-label",
-      "View " + post.title + " on " + post.platform
-    );
-
-    const image = document.createElement("img");
-
-    image.src = post.image;
-    image.alt = post.title + " at Hilston Park";
-    image.loading = "lazy";
-    image.decoding = "async";
-
-    const overlay = document.createElement("div");
-    overlay.className = "hp-social-overlay";
-
-    const category = document.createElement("span");
-    category.className = "hp-social-platform";
-    category.textContent = post.category || post.platform;
-
-    const title = document.createElement("h3");
-    title.className = "hp-social-title";
-    title.textContent = post.title;
-
-    overlay.appendChild(category);
-    overlay.appendChild(title);
-
-    card.appendChild(image);
-    card.appendChild(overlay);
-
-    grid.appendChild(card);
-
-  });
-
-  loadMoreBtn.hidden =
-    visibleCount >= filteredPosts.length;
-
-  if (filteredPosts.length === 0) {
-    grid.innerHTML = "<p>No posts available in this category.</p>";
-  }
-
-}
-
-
-  /* =================================
-     FILTER TABS
-  ================================= */
-
-  tabs.forEach(function(tab) {
-
-    tab.addEventListener("click", function() {
-
-      tabs.forEach(function(item) {
-        item.classList.remove("active");
-      });
-
-      tab.classList.add("active");
-
-      activeFilter = tab.dataset.filter;
-      visibleCount = postsPerLoad;
-
-      renderPosts();
-
-    });
-
-  });
-
-  /* =================================
-     LOAD MORE
-  ================================= */
-
-  loadMoreBtn.addEventListener("click", function() {
-
-    visibleCount += postsPerLoad;
-    renderPosts();
-
-  });
-
-  /* Initial display */
-
-  renderPosts();
-
-});
-</script>
 
 </body>
 </html>
