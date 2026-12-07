@@ -460,7 +460,6 @@
     </div>
   </section>
 
-
 <!-- ============ HILSTON PARK SOCIAL SECTION ============ -->
 <section class="hp-social-section" id="life-at-hilston">
   <div class="hp-social-container">
@@ -483,7 +482,7 @@
     <div class="hp-social-grid" id="hpSocialGrid"></div>
 
     <div class="hp-load-more-wrap">
-      <button class="hp-load-more btn-pill" id="hpLoadMore" type="button" hidden>Load More</button>
+      <button class="hp-load-more btn-pill" id="hpLoadMore" type="button">Load More</button>
     </div>
 
     <div class="hp-social-follow">
@@ -502,7 +501,6 @@
 
 <!-- ============ SOCIAL SECTION CSS ============ -->
 <style>
-
 #hpSocialGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -511,11 +509,19 @@
 
 #hpSocialGrid > * { min-width: 0; }
 
-/* CARD */
+/* WHOLE CARD IS A LINK */
 #hpSocialGrid .hp-social-card {
   display: block;
   color: inherit;
   font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#hpSocialGrid .hp-social-card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 /* IMAGE */
@@ -524,7 +530,9 @@
   width: 100%;
   aspect-ratio: 9 / 16;
   overflow: hidden;
+  height: 100%;
   background: #111;
+  border-radius: 6px;
 }
 
 #hpSocialGrid .hp-social-image-wrap img {
@@ -540,7 +548,7 @@
   transform: scale(1.04);
 }
 
-/* PLAY BUTTON (clickable link, top-left) */
+/* PLAY ICON (decorative, card is the link) */
 #hpSocialGrid .hp-social-play {
   position: absolute;
   top: 12px;
@@ -554,20 +562,13 @@
   border-radius: 50%;
   background: #fff;
   color: #111;
-  text-decoration: none;
-  font-family: Arial, sans-serif;
-  font-weight: 400;
+  pointer-events: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-#hpSocialGrid .hp-social-play:hover {
+#hpSocialGrid .hp-social-card:hover .hp-social-play {
   transform: scale(1.12);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-}
-
-#hpSocialGrid .hp-social-play:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
 }
 
 #hpSocialGrid .hp-social-play svg {
@@ -578,7 +579,7 @@
   margin-left: 1px; /* optically centres the triangle */
 }
 
-/* PLATFORM ICON + NAME */
+/* HANDLE + PLATFORM ICON BELOW IMAGE */
 #hpSocialGrid .hp-social-platform-info {
   display: flex;
   align-items: center;
@@ -602,17 +603,13 @@
   height: 18px;
 }
 
-#hpSocialGrid .hp-social-platform-name {
+#hpSocialGrid .hp-social-handle {
   font-family: inherit;
   font-size: 14px;
-  font-weight: 600;
-  color: inherit;
-}
-
-/* LOAD MORE: make sure hidden state really hides the button and its wrapper */
-.hp-load-more[hidden],
-.hp-load-more-wrap:has(.hp-load-more[hidden]) {
-  display: none !important;
+  color:#fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* RESPONSIVE */
@@ -646,15 +643,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const loadMoreBtn = document.getElementById("hpLoadMore");
   const tabs = document.querySelectorAll(".hp-tab");
 
-  /* ---------- PLATFORM DATA (url + label defined once) ---------- */
+  /* ---------- PLATFORM DATA (label, handle, url defined once) ---------- */
   const platforms = {
-    instagram: { label: "Instagram", url: "https://www.instagram.com/hilstonparkofficial/" },
-    facebook:  { label: "Facebook",  url: "https://www.facebook.com/hilstonparkofficial" },
-    tiktok:    { label: "TikTok",    url: "https://www.tiktok.com/@hilston.park" },
-    youtube:   { label: "YouTube",   url: "https://www.youtube.com/@HilstonPark" }
+    instagram: { label: "Instagram", handle: "@hilstonparkofficial", url: "https://www.instagram.com/hilstonparkofficial/" },
+    facebook:  { label: "Facebook",  handle: "@hilstonparkofficial", url: "https://www.facebook.com/hilstonparkofficial" },
+    tiktok:    { label: "TikTok",    handle: "@hilston.park",        url: "https://www.tiktok.com/@hilston.park" },
+    youtube:   { label: "YouTube",   handle: "@HilstonPark",         url: "https://www.youtube.com/@HilstonPark" }
   };
 
-  /* ---------- POSTS (just platform + image; add `url` to override) ---------- */
+  /* ---------- POSTS (platform + image; add `url` to override the link) ---------- */
   const base = "https://hilstonpark.com/images/gallery/";
 
   const hpSocialPosts = [
@@ -683,21 +680,21 @@ document.addEventListener("DOMContentLoaded", function () {
   const platformIcons = {
     instagram: `
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
-        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-        <circle cx="18" cy="6" r="1.2" fill="currentColor"/>
+        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="18" cy="6" r="1.2" fill="#fff"/>
       </svg>`,
     facebook: `
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.5 1.6-1.5h1.7V3.3C16 3.1 15.1 3 14.1 3c-2.8 0-4.6 1.7-4.6 4.8v2H7v3.2h2.5v8z"/>
+        <path fill="#fff" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.5 1.6-1.5h1.7V3.3C16 3.1 15.1 3 14.1 3c-2.8 0-4.6 1.7-4.6 4.8v2H7v3.2h2.5v8z"/>
       </svg>`,
     tiktok: `
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M19.6 8.1a7 7 0 0 1-4.3-1.5v8.1a5.8 5.8 0 1 1-5-5.7v3.1a2.7 2.7 0 1 0 1.9 2.6V2h3.1a4.3 4.3 0 0 0 4.3 4.3z"/>
+        <path fill="#fff" d="M19.6 8.1a7 7 0 0 1-4.3-1.5v8.1a5.8 5.8 0 1 1-5-5.7v3.1a2.7 2.7 0 1 0 1.9 2.6V2h3.1a4.3 4.3 0 0 0 4.3 4.3z"/>
       </svg>`,
     youtube: `
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1C.5 9 .5 12 .5 12s0 3 .5 4.9a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.9.5-4.9s0-3-.5-4.9z"/>
+        <path fill="#fff" d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1C.5 9 .5 12 .5 12s0 3 .5 4.9a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.9.5-4.9s0-3-.5-4.9z"/>
         <path fill="#111" d="m9.5 15.5 6-3.5-6-3.5z"/>
       </svg>`
   };
@@ -707,15 +704,19 @@ document.addEventListener("DOMContentLoaded", function () {
       <path d="M8 5v14l11-7z"/>
     </svg>`;
 
-  /* ---------- CREATE CARD ---------- */
+  /* ---------- CREATE CARD (whole card is the link) ---------- */
   function createCard(post) {
     const info = platforms[post.platform];
     if (!info) return null;
 
     const url = post.url || info.url;
 
-    const card = document.createElement("div");
+    const card = document.createElement("a");
     card.className = "hp-social-card";
+    card.href = url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+    card.setAttribute("aria-label", "Watch on " + info.label + " " + info.handle + " (opens in a new tab)");
 
     // Image
     const imageWrap = document.createElement("div");
@@ -723,25 +724,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const image = document.createElement("img");
     image.src = post.image;
-    image.alt = "Hilston Park on " + info.label;
+    image.alt = "";
     image.loading = "lazy";
     image.decoding = "async";
     image.addEventListener("error", function () {
       image.style.visibility = "hidden"; // keeps dark placeholder, no broken icon
     });
 
-    // Play button = the link
-    const play = document.createElement("a");
+    // Decorative play icon
+    const play = document.createElement("span");
     play.className = "hp-social-play";
-    play.href = url;
-    play.target = "_blank";
-    play.rel = "noopener noreferrer";
-    play.setAttribute("aria-label", "Watch on " + info.label + " (opens in a new tab)");
+    play.setAttribute("aria-hidden", "true");
     play.innerHTML = playIcon;
 
     imageWrap.append(image, play);
 
-    // Icon + name
+    // Icon + handle below image
     const platformInfo = document.createElement("div");
     platformInfo.className = "hp-social-platform-info";
 
@@ -749,11 +747,11 @@ document.addEventListener("DOMContentLoaded", function () {
     icon.className = "hp-social-platform-icon";
     icon.innerHTML = platformIcons[post.platform] || "";
 
-    const name = document.createElement("span");
-    name.className = "hp-social-platform-name";
-    name.textContent = info.label;
+    const handle = document.createElement("span");
+    handle.className = "hp-social-handle";
+    handle.textContent = info.handle;
 
-    platformInfo.append(icon, name);
+    platformInfo.append(icon, handle);
     card.append(imageWrap, platformInfo);
 
     return card;
@@ -774,10 +772,7 @@ document.addEventListener("DOMContentLoaded", function () {
     grid.replaceChildren(fragment);
 
     if (loadMoreBtn) {
-      const hasMore = visibleCount < filtered.length;
-      loadMoreBtn.hidden = !hasMore;
-      loadMoreBtn.style.display = hasMore ? "" : "none";
-      loadMoreBtn.parentElement.style.display = hasMore ? "" : "none";
+      loadMoreBtn.hidden = visibleCount >= filtered.length;
     }
   }
 
@@ -807,6 +802,7 @@ document.addEventListener("DOMContentLoaded", function () {
   renderPosts();
 });
 </script>
+
 
 
 
