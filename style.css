@@ -4326,13 +4326,13 @@ span.flatpickr-weekday {
 	position: relative;
 	display: block;
 	min-width: 0;
-	overflow: hidden;
+	/* overflow: hidden; */
 	aspect-ratio: .75;
 	border-radius: 0;
 	border-top: 4px solid #7bb9a3;
-	background: #10232d;
+	/* background: #10232d; */
 	text-decoration: none;
-	isolation: isolate;
+	/* isolation: isolate; */
 	transition: transform 0.35s ease;
 }
 
