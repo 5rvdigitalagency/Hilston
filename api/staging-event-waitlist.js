@@ -1,6 +1,6 @@
 // Forward eligible waiting-list requests to the existing ticketing system.
 const catalogue = require('./staging-event-catalogue');
-const ORIGIN = 'https://hilston-park-ticketing.vercel.app';
+const {configuredOrigin}=require('../lib/ticketing-origin');
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const unavailable='This event is no longer accepting waiting-list entries. Refresh the event page to see the latest availability.';
@@ -22,6 +22,8 @@ module.exports = async (req,res) => {
   if(!UUID.test(eventId)||!firstName||firstName.length>80||!lastName||lastName.length>80||/[\r\n\u0000-\u001f]/.test(firstName+lastName)||email.length>254||!EMAIL.test(email)||!Number.isInteger(quantity)||quantity<1||quantity>100){
     return res.status(400).json({error:'Please check your name, email address and ticket quantity.'});
   }
+  const ORIGIN=configuredOrigin();
+  if(!ORIGIN)return res.status(503).json({error:'Waiting-list registration is not connected to a test database on this preview.'});
   // Recheck the authoritative event catalogue immediately before forwarding.
   let checkedStatus=503, checked;
   const reply={setHeader(){},status(n){checkedStatus=n;return this},json(value){checked=value;return this}};
@@ -31,7 +33,7 @@ module.exports = async (req,res) => {
   const e=checked?.event;
   if(!e||e.soldOut!==true||e.waitlist!==true||e.bookingReady!==true)return res.status(409).json({error:unavailable});
   try{
-    const upstream=await fetch(ORIGIN+'/api/public/waitlist',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({eventId:e.id,name:firstName+' '+lastName,email,quantity}),signal:AbortSignal.timeout(8000)});
+    const upstream=await fetch(ORIGIN+'/api/public/waitlist',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Origin:ORIGIN},body:JSON.stringify({eventId:e.id,name:firstName+' '+lastName,email,quantity}),signal:AbortSignal.timeout(8000),redirect:'error'});
     if(upstream.status===429)return res.status(429).json({error:'Too many requests. Please wait before trying again.'});
     if(upstream.status===409)return res.status(409).json({error:'The ticketing system could not accept this entry. Refresh the page or contact Hilston Park.'});
     if(!upstream.ok)return res.status(upstream.status>=500?502:400).json({error:upstream.status>=500?uncertain:'The ticketing system could not accept these details. Please check them and try again.'});
@@ -40,3 +42,4 @@ module.exports = async (req,res) => {
     return res.status(200).json({ok:true,message:'Thank you. The organiser will contact you if suitable tickets become available.'});
   }catch{return res.status(502).json({error:uncertain});}
 };
+

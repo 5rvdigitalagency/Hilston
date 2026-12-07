@@ -30,6 +30,7 @@
 .hp-waitlist #waitlist-feedback{margin-top:12px;overflow-wrap:anywhere}
 .hp-waitlist button:disabled{opacity:.6;cursor:wait}
 .hp-summary .hp-get-tickets[hidden]{display:none!important}
+.hp-checkout label{display:block;font-weight:600}.hp-checkout .hp-quantity{display:grid;grid-template-columns:1fr 76px;gap:8px;align-items:center;border-bottom:1px solid #d7ded4;padding:8px 0}.hp-checkout .hp-quantity input{margin:0}.hp-checkout .hp-quantity small{display:block;font-weight:400}.hp-checkout .hp-check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:400}.hp-checkout .hp-check input{width:20px;min-height:20px;flex:none;margin:3px 0}.hp-checkout textarea{display:block;width:100%;box-sizing:border-box;min-height:88px;border:1px solid #8c9f91;border-radius:3px;padding:8px;font:inherit;margin:6px 0 14px}.hp-checkout .hp-totals{margin:16px 0}.hp-checkout .hp-totals div{display:flex;justify-content:space-between;gap:10px;margin:6px 0}.hp-checkout .hp-totals dt,.hp-checkout .hp-totals dd{margin:0}.hp-checkout .hp-error{color:#8b2525}.hp-checkout button:disabled{cursor:not-allowed;opacity:.65}.hp-checkout [role=status]:empty,.hp-checkout [role=alert]:empty{display:none}.hp-checkout .hp-progress{font-size:.9rem;color:#32695c}.hp-checkout .hp-review{white-space:normal;overflow-wrap:anywhere}.hp-checkout .hp-checkout-actions{display:grid;gap:8px}.hp-checkout .hp-checkout-actions .hp-secondary{margin:0}.hp-checkout :is(input,textarea,button):focus-visible{outline:3px solid #285b51;outline-offset:3px}
 </style></head><body><div class="site-wrap"><div class="site-sticky" id="site-sticky">
 
     <!-- ===== HEADER ===== -->
@@ -82,7 +83,7 @@
         <h2>Tickets</h2>
         <ul id="ticket-prices" class="hp-ticket-prices" hidden></ul>
         <p id="booking-status" role="status"></p>
-        <a id="get-tickets" class="hp-get-tickets" hidden>Get tickets</a>
+        <button type="button" id="get-tickets" class="hp-get-tickets" aria-expanded="false" aria-controls="event-checkout" hidden>Get tickets</button>
         <button type="button" id="join-waitlist" class="hp-get-tickets" aria-expanded="false" aria-controls="waiting-list" hidden>Join waiting list</button>
         <section id="waiting-list" class="hp-waitlist" aria-labelledby="waitlist-heading" hidden>
           <h2 id="waitlist-heading" tabindex="-1">Join the waiting list</h2>
@@ -114,7 +115,7 @@
           </div>
           <p id="waitlist-feedback" role="status" aria-live="polite"></p>
         </section>
-        <p id="booking-handoff" class="hp-small" hidden>Continue to the Hilston Park ticketing website to choose your tickets.</p>
+        <section id="event-checkout" class="hp-waitlist hp-checkout" aria-labelledby="checkout-heading" hidden></section>
       </aside>
       <div>
         <h2>About the experience</h2>
@@ -178,7 +179,7 @@
       </div>
     </div>
     <div class="footer-bar"></div>
-  </footer></div><script src="/script.js?v=5"></script><script src="/accessibility.js?v=2"></script><script>
+  </footer></div><script src="/script.js?v=5"></script><script src="/accessibility.js?v=2"></script><script src="/event-checkout.js?v=1"></script><script>
 (async()=>{
   const by=id=>document.getElementById(id),status=by('event-status');
   const slug=location.pathname.split('/').filter(Boolean).pop();
@@ -262,7 +263,7 @@
     if(prices.length){const list=by('ticket-prices');for(const ticket of prices){const li=document.createElement('li'),name=document.createElement('span'),price=document.createElement('strong');name.textContent=ticket.name;price.textContent=money.format(ticket.price/100);li.append(name,price);list.append(li)}list.hidden=false}
     const cta=by('get-tickets'),booking=by('booking-status');
     if(e.soldOut){booking.textContent='Sold out — all tickets are currently unavailable.';if(e.bookingReady&&e.waitlist)setupWaitlist(e);}
-    else if(e.bookingReady){cta.href=e.ticketingUrl;cta.hidden=false;by('booking-handoff').hidden=false;booking.textContent='Tickets available';}
+    else if(e.bookingReady){cta.hidden=false;window.HilstonCheckout.setup(e,cta,by('event-checkout'));booking.textContent='Tickets available';}
     else booking.textContent=e.bookingMessage||'Online booking is currently unavailable.';
     actions(e);status.hidden=true;by('event-detail').hidden=false;
   }catch{status.textContent='Event details temporarily unavailable. Please try again.'}
