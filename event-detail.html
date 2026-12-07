@@ -31,6 +31,19 @@
 .hp-waitlist button:disabled{opacity:.6;cursor:wait}
 .hp-summary .hp-get-tickets[hidden]{display:none!important}
 .hp-checkout label{display:block;font-weight:600}.hp-checkout .hp-quantity{display:grid;grid-template-columns:1fr 76px;gap:8px;align-items:center;border-bottom:1px solid #d7ded4;padding:8px 0}.hp-checkout .hp-quantity input{margin:0}.hp-checkout .hp-quantity small{display:block;font-weight:400}.hp-checkout .hp-check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:400}.hp-checkout .hp-check input{width:20px;min-height:20px;flex:none;margin:3px 0}.hp-checkout textarea{display:block;width:100%;box-sizing:border-box;min-height:88px;border:1px solid #8c9f91;border-radius:3px;padding:8px;font:inherit;margin:6px 0 14px}.hp-checkout .hp-totals{margin:16px 0}.hp-checkout .hp-totals div{display:flex;justify-content:space-between;gap:10px;margin:6px 0}.hp-checkout .hp-totals dt,.hp-checkout .hp-totals dd{margin:0}.hp-checkout .hp-error{color:#8b2525}.hp-checkout button:disabled{cursor:not-allowed;opacity:.65}.hp-checkout [role=status]:empty,.hp-checkout [role=alert]:empty{display:none}.hp-checkout .hp-progress{font-size:.9rem;color:#32695c}.hp-checkout .hp-review{white-space:normal;overflow-wrap:anywhere}.hp-checkout .hp-checkout-actions{display:grid;gap:8px}.hp-checkout .hp-checkout-actions .hp-secondary{margin:0}.hp-checkout :is(input,textarea,button):focus-visible{outline:3px solid #285b51;outline-offset:3px}
+ 
+.site-header .btn-book{white-space:normal;text-align:center}
+.hp-event-primary{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 8px}
+.hp-event-primary p{margin:0;font-weight:600;font-size:1.05rem}
+.hp-detail button.hp-get-tickets{border:0;cursor:pointer;font:inherit;font-weight:700;max-width:100%}
+.hp-checkout{max-width:850px;margin:28px auto;padding:clamp(16px,4vw,32px);background:#f5f4ef;border:1px solid #d7ded4;border-radius:4px;scroll-margin-top:160px;min-width:0}
+.hp-checkout h2:first-child{margin-top:0}.hp-checkout .hp-get-tickets{width:100%;margin-top:16px}
+.hp-checkout .hp-order-lines{padding:0;list-style:none;margin:8px 0 16px}.hp-order-lines li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #d7ded4}.hp-order-lines li span{min-width:0;overflow-wrap:anywhere}.hp-order-lines li strong{white-space:nowrap}
+.hp-checkout .hp-totals dd{white-space:nowrap}.hp-checkout .hp-quantity{grid-template-columns:minmax(0,1fr) 76px}.hp-checkout input,.hp-checkout textarea{max-width:100%}.hp-checkout .hp-checkout-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:16px}
+.hp-checkout #checkout-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}.hp-checkout #checkout-details>label,.hp-checkout #checkout-details>input,.hp-checkout #checkout-details>textarea,.hp-checkout #checkout-details>button{grid-column:1/-1}
+.hp-checkout #checkout-leave-confirm{margin-top:16px;padding:16px;background:#fff;border:1px solid #8c9f91}.hp-checkout #checkout-leave-confirm .hp-secondary{margin-top:12px}
+.hp-detail :is(button,a,input,textarea):focus-visible{outline:3px solid #285b51;outline-offset:3px}
+@media(max-width:760px){.hp-event-primary{align-items:stretch;flex-direction:column}.hp-event-primary .hp-get-tickets{width:100%}.hp-checkout{scroll-margin-top:104px}.hp-checkout .hp-order-lines li{gap:8px}.hp-checkout #checkout-details{display:block}}
 </style></head><body><div class="site-wrap"><div class="site-sticky" id="site-sticky">
 
     <!-- ===== HEADER ===== -->
@@ -40,7 +53,7 @@
           <a href="/"><img src="/Logo/Hilston_Park_Logo_3_Black.png" alt="Hilston Park"></a>
         </div>
         <div class="header-actions">
-          <a href="https://web-bookings.hotels.uk.com/#/booking/51665/items/availability?from=2026-09-11&to=2026-09-30&k=JkS11OXJmyC7NCQPDqJUBbaGYNTE2NjU%3D&a=2&r=1789138302314" class="btn-book">BOOK NOW</a>
+          <a href="https://web-bookings.hotels.uk.com/#/booking/51665/items/availability?from=2026-09-11&to=2026-09-30&k=JkS11OXJmyC7NCQPDqJUBbaGYNTE2NjU%3D&a=2&r=1789138302314" class="btn-book">BOOK ACCOMMODATION</a>
           <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
             <span class="nav-toggle-bar"></span>
             <span class="nav-toggle-bar"></span>
@@ -70,12 +83,18 @@
   <article id="event-detail" hidden>
     <h1 id="event-title"></h1>
     <p id="event-date"></p>
+    <div class="hp-event-primary" id="event-primary" hidden>
+      <p id="event-start-price"></p>
+      <button type="button" id="get-tickets-top" class="hp-get-tickets" aria-expanded="false" aria-controls="event-checkout" hidden>Get event tickets</button>
+      <button type="button" id="join-waitlist-top" class="hp-get-tickets" aria-controls="waiting-list" hidden>Join waiting list</button>
+    </div>
     <div class="hp-event-actions">
       <button type="button" id="event-share" class="hp-secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 12v8h14v-8"/></svg> Share event</button>
       <button type="button" id="event-like" class="hp-secondary" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.8-7.6 1.1-1a5.5 5.5 0 0 0-.1-7.8Z"/></svg> <span>Like event</span></button>
     </div>
     <p id="action-status" role="status" class="hp-action-status"></p>
     <div id="share-fallback" hidden><label for="share-url">Copy this event link</label><input id="share-url" type="url" readonly></div>
+    <section id="event-checkout" class="hp-waitlist hp-checkout" aria-labelledby="checkout-heading" hidden></section>
     <img id="event-image" alt="" hidden>
     <div class="hp-detail-grid">
       <aside class="hp-summary">
@@ -115,7 +134,6 @@
           </div>
           <p id="waitlist-feedback" role="status" aria-live="polite"></p>
         </section>
-        <section id="event-checkout" class="hp-waitlist hp-checkout" aria-labelledby="checkout-heading" hidden></section>
       </aside>
       <div>
         <h2>About the experience</h2>
@@ -179,7 +197,7 @@
       </div>
     </div>
     <div class="footer-bar"></div>
-  </footer></div><script src="/script.js?v=5"></script><script src="/accessibility.js?v=2"></script><script src="/event-checkout.js?v=1"></script><script>
+  </footer></div><script src="/script.js?v=5"></script><script src="/accessibility.js?v=2"></script><script src="/event-checkout.js?v=2"></script><script>
 (async()=>{
   const by=id=>document.getElementById(id),status=by('event-status');
   const slug=location.pathname.split('/').filter(Boolean).pop();
@@ -205,9 +223,10 @@
     let details=null,submitting=false,completed=false;
     const msg=v=>feedback.textContent=v;
     function showForm(){review.hidden=true;form.hidden=false;msg('');by('waitlist-quantity').focus()}
+    const top=by('join-waitlist-top');top.hidden=false;by('event-primary').hidden=false;top.addEventListener('click',()=>join.click());
     join.hidden=false;
-    join.addEventListener('click',()=>{join.hidden=true;join.setAttribute('aria-expanded','true');panel.hidden=false;by('waitlist-heading').focus()});
-    by('waitlist-cancel').addEventListener('click',()=>{panel.hidden=true;join.hidden=false;join.setAttribute('aria-expanded','false');join.focus()});
+    join.addEventListener('click',()=>{join.hidden=true;top.hidden=true;join.setAttribute('aria-expanded','true');panel.hidden=false;by('waitlist-heading').focus()});
+    by('waitlist-cancel').addEventListener('click',()=>{panel.hidden=true;join.hidden=false;top.hidden=false;join.setAttribute('aria-expanded','false');join.focus()});
     form.addEventListener('submit',ev=>{
       ev.preventDefault();if(completed||submitting||!form.reportValidity())return;
       const firstName=by('waitlist-first').value.trim(),lastName=by('waitlist-last').value.trim(),email=by('waitlist-email').value.trim(),quantity=Number(by('waitlist-quantity').value);
@@ -263,7 +282,7 @@
     if(prices.length){const list=by('ticket-prices');for(const ticket of prices){const li=document.createElement('li'),name=document.createElement('span'),price=document.createElement('strong');name.textContent=ticket.name;price.textContent=money.format(ticket.price/100);li.append(name,price);list.append(li)}list.hidden=false}
     const cta=by('get-tickets'),booking=by('booking-status');
     if(e.soldOut){booking.textContent='Sold out — all tickets are currently unavailable.';if(e.bookingReady&&e.waitlist)setupWaitlist(e);}
-    else if(e.bookingReady){cta.hidden=false;window.HilstonCheckout.setup(e,cta,by('event-checkout'));booking.textContent='Tickets available';}
+    else if(e.bookingReady){const top=by('get-tickets-top');const startingPrice=prices.length?Math.min(...prices.map(t=>t.price)):e.fromPrice;if(Number.isInteger(startingPrice))by('event-start-price').textContent='Tickets from '+money.format(startingPrice/100);by('event-primary').hidden=false;cta.hidden=false;top.hidden=false;window.HilstonCheckout.setup(e,[top,cta],by('event-checkout'));booking.textContent='Tickets available';}
     else booking.textContent=e.bookingMessage||'Online booking is currently unavailable.';
     actions(e);status.hidden=true;by('event-detail').hidden=false;
   }catch{status.textContent='Event details temporarily unavailable. Please try again.'}

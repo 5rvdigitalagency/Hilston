@@ -175,10 +175,13 @@
       "permanent": true
     }
   ],
+  "functions": {
+    "api/staging-event-page.js": { "includeFiles": "event-detail.html" }
+  },
   "rewrites": [
     {
       "source": "/event/:slug",
-      "destination": "/event-detail"
+      "destination": "/api/staging-event-page?slug=:slug"
     }
   ]
 }
