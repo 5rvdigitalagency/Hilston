@@ -18,6 +18,18 @@
 .hp-refund{margin-top:30px;padding-top:10px;border-top:1px solid #d7ded4}
 @media(min-width:761px){.hp-summary{grid-column:2;grid-row:1}.hp-detail-grid>div{grid-column:1;grid-row:1}}
 @media(max-width:760px){.hp-summary{grid-row:auto}.hp-detail img{max-height:360px}.hp-summary{padding:20px}.hp-detail h1{overflow-wrap:anywhere}}
+
+.hp-summary button.hp-get-tickets{width:100%;border:0;cursor:pointer;font:inherit;font-weight:700}
+.hp-waitlist{border-top:1px solid #d7ded4;padding-top:4px;margin-top:24px}
+.hp-waitlist input{display:block;width:100%;min-width:0;box-sizing:border-box;min-height:44px;border:1px solid #8c9f91;border-radius:3px;background:#fff;color:#303c2d;padding:10px 12px;margin:6px 0 16px;font:inherit}
+.hp-waitlist label{display:block;font-weight:600}
+.hp-waitlist .hp-secondary{width:100%;margin-top:10px}
+.hp-waitlist-notice{background:#fff;padding:12px;border-left:3px solid #32695c;font-size:.9rem}
+.hp-waitlist #waitlist-review-details dd{overflow-wrap:anywhere}
+.hp-waitlist #waitlist-feedback:empty{display:none}
+.hp-waitlist #waitlist-feedback{margin-top:12px;overflow-wrap:anywhere}
+.hp-waitlist button:disabled{opacity:.6;cursor:wait}
+.hp-summary .hp-get-tickets[hidden]{display:none!important}
 </style></head><body><div class="site-wrap"><div class="site-sticky" id="site-sticky">
 
     <!-- ===== HEADER ===== -->
@@ -71,6 +83,37 @@
         <ul id="ticket-prices" class="hp-ticket-prices" hidden></ul>
         <p id="booking-status" role="status"></p>
         <a id="get-tickets" class="hp-get-tickets" hidden>Get tickets</a>
+        <button type="button" id="join-waitlist" class="hp-get-tickets" aria-expanded="false" aria-controls="waiting-list" hidden>Join waiting list</button>
+        <section id="waiting-list" class="hp-waitlist" aria-labelledby="waitlist-heading" hidden>
+          <h2 id="waitlist-heading" tabindex="-1">Join the waiting list</h2>
+          <p id="waitlist-intro">Tell us how many tickets you need and how we can contact you.</p>
+          <p id="waitlist-notice" class="hp-waitlist-notice">Joining the waiting list does not reserve or guarantee a ticket.</p>
+          <form id="waitlist-form" aria-describedby="waitlist-notice">
+            <label for="waitlist-quantity">Number of tickets</label>
+            <input id="waitlist-quantity" name="quantity" type="number" min="1" max="100" step="1" value="1" required inputmode="numeric">
+            <label for="waitlist-first">First name</label>
+            <input id="waitlist-first" name="firstName" autocomplete="given-name" maxlength="80" required>
+            <label for="waitlist-last">Last name</label>
+            <input id="waitlist-last" name="lastName" autocomplete="family-name" maxlength="80" required>
+            <label for="waitlist-email">Email address</label>
+            <input id="waitlist-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <button type="submit" class="hp-get-tickets">Review details</button>
+            <button type="button" id="waitlist-cancel" class="hp-secondary">Back to event</button>
+          </form>
+          <div id="waitlist-review" hidden>
+            <h3 id="waitlist-review-heading" tabindex="-1">Check your details</h3>
+            <dl id="waitlist-review-details"></dl>
+            <p class="hp-small">We will use your email address to contact you about ticket availability. <a href="/privacy">Privacy policy</a></p>
+            <button type="button" id="waitlist-submit" class="hp-get-tickets">Confirm and join</button>
+            <button type="button" id="waitlist-edit" class="hp-secondary">Edit details</button>
+          </div>
+          <div id="waitlist-success" hidden>
+            <h3 id="waitlist-success-heading" tabindex="-1">You're on the waiting list</h3>
+            <p id="waitlist-confirmation"></p>
+            <p>Joining the list does not guarantee a ticket.</p>
+          </div>
+          <p id="waitlist-feedback" role="status" aria-live="polite"></p>
+        </section>
         <p id="booking-handoff" class="hp-small" hidden>Continue to the Hilston Park ticketing website to choose your tickets.</p>
       </aside>
       <div>
@@ -156,6 +199,44 @@
     render();
     like.addEventListener('click',()=>{liked=!liked;let saved=true;try{if(liked)localStorage.setItem(key,'1');else localStorage.removeItem(key)}catch{saved=false}render();feedback.textContent=liked?(saved?'Event liked on this device.':'Event liked for this visit.'):'Like removed.'});
   }
+  function setupWaitlist(e){
+    const join=by('join-waitlist'),panel=by('waiting-list'),form=by('waitlist-form'),review=by('waitlist-review'),submit=by('waitlist-submit'),edit=by('waitlist-edit'),feedback=by('waitlist-feedback'),success=by('waitlist-success');
+    let details=null,submitting=false,completed=false;
+    const msg=v=>feedback.textContent=v;
+    function showForm(){review.hidden=true;form.hidden=false;msg('');by('waitlist-quantity').focus()}
+    join.hidden=false;
+    join.addEventListener('click',()=>{join.hidden=true;join.setAttribute('aria-expanded','true');panel.hidden=false;by('waitlist-heading').focus()});
+    by('waitlist-cancel').addEventListener('click',()=>{panel.hidden=true;join.hidden=false;join.setAttribute('aria-expanded','false');join.focus()});
+    form.addEventListener('submit',ev=>{
+      ev.preventDefault();if(completed||submitting||!form.reportValidity())return;
+      const firstName=by('waitlist-first').value.trim(),lastName=by('waitlist-last').value.trim(),email=by('waitlist-email').value.trim(),quantity=Number(by('waitlist-quantity').value);
+      if(!firstName||!lastName){msg('Please enter both your first and last name.');return}
+      if(!Number.isInteger(quantity)||quantity<1||quantity>100){msg('Choose between 1 and 100 tickets.');return}
+      details={eventId:e.id,firstName,lastName,email,quantity};
+      const dl=by('waitlist-review-details');dl.replaceChildren();
+      for(const [label,value] of [['Tickets requested',quantity],['First name',firstName],['Last name',lastName],['Email address',email]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd)}
+      form.hidden=true;review.hidden=false;msg('');by('waitlist-review-heading').focus();
+    });
+    edit.addEventListener('click',showForm);
+    submit.addEventListener('click',async()=>{
+      if(submitting||completed||!details)return;
+      submitting=true;submit.disabled=true;edit.disabled=true;msg('Joining the waiting list…');
+      try{
+        const r=await fetch('/api/staging-event-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(details),cache:'no-store'});
+        const result=await r.json();
+        if(!r.ok||result.ok!==true){
+          msg(typeof result.error==='string'?result.error:'We could not confirm your request. Please contact Hilston Park if you are unsure whether it was received.');
+          if(r.status===409){submit.hidden=true;edit.hidden=true;}
+          if(r.status>=500){submit.hidden=true;edit.hidden=true;}
+          return;
+        }
+        completed=true;review.hidden=true;form.reset();details=null;by('waitlist-review-details').replaceChildren();
+        by('waitlist-confirmation').textContent=result.message||'Thank you. The organiser will contact you if places become available.';
+        success.hidden=false;msg('');by('waitlist-success-heading').focus();
+      }catch{msg('We could not confirm your request. Please contact Hilston Park before submitting again.');submit.hidden=true;edit.hidden=true;}
+      finally{submitting=false;submit.disabled=false;edit.disabled=false}
+    });
+  }
   try{
     let id=slug?.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)?.[0]?.toLowerCase();
     if(!id){const list=await fetch('/api/staging-event-catalogue',{cache:'no-store'});if(!list.ok)throw Error();id=(await list.json()).events.find(e=>e.slug===slug)?.id}
@@ -176,12 +257,13 @@
     if(prices.length)fact('Tickets from',money.format(Math.min(...prices.map(t=>t.price))/100)+(e.hasBookingFees?' (including booking fees)':''));
     else if(Number.isInteger(e.fromPrice))fact('Tickets from',money.format(e.fromPrice/100));
     else fact('Ticket price','To be confirmed');
-    fact('Availability',!e.bookingReady?'Booking unavailable':e.soldOut?'Sold out':'Tickets available');
+    fact('Availability',e.soldOut?'Sold out':!e.bookingReady?'Booking unavailable':'Tickets available');
     by('event-refund').textContent=e.refundPolicy||'Contact the organiser for the refund policy.';
     if(prices.length){const list=by('ticket-prices');for(const ticket of prices){const li=document.createElement('li'),name=document.createElement('span'),price=document.createElement('strong');name.textContent=ticket.name;price.textContent=money.format(ticket.price/100);li.append(name,price);list.append(li)}list.hidden=false}
     const cta=by('get-tickets'),booking=by('booking-status');
-    if(e.bookingReady&&(!e.soldOut||e.waitlist)){cta.textContent=e.soldOut?'Join waiting list':'Get tickets';cta.href=e.ticketingUrl;cta.hidden=false;by('booking-handoff').hidden=false;booking.textContent=e.soldOut?'This event is sold out.':'Tickets available';}
-    else booking.textContent=e.soldOut?'This event is sold out.':e.bookingMessage||'Online booking is currently unavailable.';
+    if(e.soldOut){booking.textContent='Sold out — all tickets are currently unavailable.';if(e.bookingReady&&e.waitlist)setupWaitlist(e);}
+    else if(e.bookingReady){cta.href=e.ticketingUrl;cta.hidden=false;by('booking-handoff').hidden=false;booking.textContent='Tickets available';}
+    else booking.textContent=e.bookingMessage||'Online booking is currently unavailable.';
     actions(e);status.hidden=true;by('event-detail').hidden=false;
   }catch{status.textContent='Event details temporarily unavailable. Please try again.'}
 })();
