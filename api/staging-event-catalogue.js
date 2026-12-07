@@ -13,6 +13,31 @@ module.exports = async function(req,res) {
       try{if(typeof e.image==='string'&&e.image){const u=new URL(e.image,ORIGIN);if(u.protocol==='https:')imageUrl=u.href;}}catch{}
       const slug=e.title.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100)+'-'+e.id; const remaining=Number(e.capacity)>0&&Number.isFinite(Number(e.issuedCount))?Math.max(0,Number(e.capacity)-Number(e.issuedCount)):null; return {id:e.id,slug,title:e.title,description:String(e.description||''),startsAt:e.startsAt,endsAt:e.endsAt||null,imageUrl,venue:typeof e.venue==='string'?e.venue:'',fromPrice:Number.isInteger(e.fromPrice)?e.fromPrice:null,remaining,soldOut:remaining===0,bookingUrl:'/event/'+slug};
     }).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt));
-    const unique=[...new Map(events.map(e=>[e.id.toLowerCase(),e])).values()];return res.status(200).json({events:unique});
+    const unique=[...new Map(events.map(e=>[e.id.toLowerCase(),e])).values()];
+    const eventId=req.query?.eventId;
+    if(eventId===undefined)return res.status(200).json({events:unique});
+    if(typeof eventId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(eventId))return res.status(400).json({error:'Invalid event'});
+    const selected=unique.find(e=>e.id.toLowerCase()===eventId.toLowerCase());
+    if(!selected)return res.status(404).json({error:'Event unavailable'});
+    const response=await fetch(ORIGIN+'/api/public/catalogue?eventId='+encodeURIComponent(selected.id),{headers:{Accept:'application/json'},signal:AbortSignal.timeout(8000)});
+    if(!response.ok)throw Error('Event information unavailable');
+    const detail=await response.json(), event=detail.event, config=detail.config;
+    if(!event||event.id!==selected.id||event.published!==true||event.archived===true||!config)return res.status(404).json({error:'Event unavailable'});
+    const end=typeof config.endsAt==='string'&&Number.isFinite(Date.parse(config.endsAt))&&Date.parse(config.endsAt)>Date.parse(selected.startsAt)?config.endsAt:selected.endsAt;
+    if(end&&Date.parse(end)<=Date.now())return res.status(404).json({error:'Event unavailable'});
+    const clean=v=>typeof v==='string'?v.trim():'';
+    const currency=typeof config.currency==='string'&&/^[A-Z]{3}$/.test(config.currency)?config.currency:'GBP';
+    const tickets=(Array.isArray(config.tickets)?config.tickets:[]).filter(t=>t&&!t.hidden&&Number.isInteger(t.price)&&t.price>=0&&Number.isInteger(t.fee??0)&&(t.fee??0)>=0&&clean(t.name)).map(t=>({name:clean(t.name),price:t.price+(t.fee??0)}));
+    const remaining=detail.availability?.remaining;
+    const visible=(Array.isArray(config.tickets)?config.tickets:[]).filter(t=>t&&!t.hidden);
+    const stock=detail.availability?.tickets;
+    const soldOut=(Number.isFinite(remaining)?remaining<=0:selected.soldOut)||(visible.length>0&&stock&&visible.every(t=>Number.isFinite(stock[t.id])&&stock[t.id]<=0));
+    const start=Date.parse(selected.startsAt), now=Date.now();
+    const open=Number.isFinite(Date.parse(config.salesStart))?Date.parse(config.salesStart):Number.isFinite(config.salesOpenDaysBefore)?start-config.salesOpenDaysBefore*86400000:null;
+    const close=Number.isFinite(Date.parse(config.salesEnd))?Date.parse(config.salesEnd):Number.isFinite(config.salesCloseHoursBefore)?start-config.salesCloseHoursBefore*3600000:start;
+    const before=open!==null&&now<open, after=now>=close;
+    const ready=detail.bookingStatus?.ready===true&&!before&&!after&&tickets.length>0;
+    const bookingMessage=before?clean(config.beforeSalesMessage)||'Tickets are not on sale yet.':after?clean(config.afterSalesMessage)||'Online booking has closed.':clean(detail.bookingStatus?.message);
+    return res.status(200).json({event:{...selected,endsAt:end,location:[selected.venue,clean(config.address),clean(config.postcode),clean(config.country)].filter(Boolean).join(', '),refundPolicy:clean(config.refundPolicy),currency,tickets,soldOut,bookingReady:ready,bookingMessage,waitlist:config.waitlist===true,hasBookingFees:(Array.isArray(config.tickets)?config.tickets:[]).some(t=>t&&!t.hidden&&Number(t.fee)>0),ticketingUrl:ORIGIN+'/events/'+encodeURIComponent(selected.id)}});
   }catch(e){return res.status(503).json({events:[],error:'Event listings temporarily unavailable'});}
 };
