@@ -14,7 +14,7 @@ module.exports=async(req,res)=>{
  const origin=configuredOrigin();
  if(!origin)return res.status(503).json({error:'Payment testing is not connected on this preview. No booking or payment has been made.'});
  let b,action,payload;
- try{b=typeof req.body==='string'?JSON.parse(req.body):req.body;action=b?.action;if(!['quote','checkout'].includes(action))throw Error('Invalid booking action.');payload=basket(b,action)}catch(e){return res.status(400).json({error:e.message||'Check your booking details.'});}
+ try{b=typeof req.body==='string'?JSON.parse(req.body):req.body;action=b?.action;if(!['quote','checkout'].includes(action))throw Error('Invalid booking action.');payload=basket(b,action);if(origin==='https://hilston-park-ticketing.vercel.app'&&payload.eventId.toLowerCase()!=='49c12ca0-26b4-496a-a147-3be591606c3f')throw Error('This event is not enabled for test bookings.')}catch(e){return res.status(400).json({error:e.message||'Check your booking details.'});}
  try{
   const upstream=await fetch(origin+'/api/public/'+action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Origin:origin},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000),redirect:'error'});
   const data=await upstream.json();
