@@ -17,10 +17,12 @@ module.exports=async(req,res)=>{
  try{b=typeof req.body==='string'?JSON.parse(req.body):req.body;action=b?.action;if(!['quote','checkout'].includes(action))throw Error('Invalid booking action.');payload=basket(b,action);if(origin==='https://hilston-park-ticketing.vercel.app'&&payload.eventId.toLowerCase()!=='49c12ca0-26b4-496a-a147-3be591606c3f')throw Error('This event is not enabled for test bookings.')}catch(e){return res.status(400).json({error:e.message||'Check your booking details.'});}
  try{
   const upstream=await fetch(origin+'/api/public/'+action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Origin:origin},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000),redirect:'error'});
-  const data=await upstream.json();
+  const responseType=upstream.headers.get('content-type')||'';
+  let data;try{data=await upstream.json()}catch{console.warn('Ticketing upstream non-JSON response',{action,status:upstream.status,contentType:responseType.slice(0,80)});return res.status(502).json({error:'Ticketing checkout returned an unexpected response ('+upstream.status+').'})}
   if(!upstream.ok)return res.status(upstream.status===429?429:upstream.status>=500?503:400).json({error:typeof data.error==='string'?data.error.slice(0,250):'The ticketing system could not complete this request.'});
   if(action==='quote'){if(!['total','fees','discount'].every(k=>Number.isInteger(data[k])&&data[k]>=0))throw Error('Invalid quote');return res.status(200).json({total:data.total,fees:data.fees,discount:data.discount});}
-  const url=data.url?safeUrl(data.url,origin,'stripe'):safeUrl(data.ticketUrl,origin,'ticket');
-  if(!url)throw Error('Invalid checkout URL');return res.status(200).json({url});
- }catch{return res.status(502).json({error:action==='checkout'?'Checkout could not be confirmed. Retry without changing your details, or contact Hilston Park. Do not start a second booking.':'The ticketing system is temporarily unavailable.'});}
+  const paymentLink=data.url||data.checkoutUrl||data.checkout_url||data.redirectUrl;
+  const url=paymentLink?safeUrl(paymentLink,origin,'stripe'):safeUrl(data.ticketUrl,origin,'ticket');
+  if(!url){console.warn('Ticketing checkout rejected response URL',{action,status:upstream.status,keys:Object.keys(data).slice(0,20),hasPaymentLink:typeof paymentLink==='string'});return res.status(502).json({error:'Ticketing checkout did not return an approved Stripe test session.'})}return res.status(200).json({url});
+ }catch(e){console.warn('Ticketing checkout transport error',{action,name:e?.name||'Error',cause:e?.cause?.code||null});return res.status(502).json({error:action==='checkout'?'Checkout could not be confirmed. Retry without changing your details, or contact Hilston Park. Do not start a second booking.':'The ticketing system is temporarily unavailable.'});}
 };
