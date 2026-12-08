@@ -37,7 +37,7 @@
 .hp-event-primary p{margin:0;font-weight:600;font-size:1.05rem}
 .hp-detail button.hp-get-tickets{border:0;cursor:pointer;font:inherit;font-weight:700;max-width:100%}
 .hp-checkout{max-width:850px;margin:28px auto;padding:clamp(16px,4vw,32px);background:#f5f4ef;border:1px solid #d7ded4;border-radius:4px;scroll-margin-top:160px;min-width:0}
-.hp-checkout h2:first-child{margin-top:0}.hp-checkout .hp-get-tickets{width:100%;margin-top:16px}
+.hp-checkout #stripe-payment-form{width:100%;min-width:0;overflow:hidden}.hp-checkout #checkout-embedded{width:100%;min-width:0}.hp-checkout h2:first-child{margin-top:0}.hp-checkout .hp-get-tickets{width:100%;margin-top:16px}
 .hp-checkout .hp-order-lines{padding:0;list-style:none;margin:8px 0 16px}.hp-order-lines li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #d7ded4}.hp-order-lines li span{min-width:0;overflow-wrap:anywhere}.hp-order-lines li strong{white-space:nowrap}
 .hp-checkout .hp-totals dd{white-space:nowrap}.hp-checkout .hp-quantity{grid-template-columns:minmax(0,1fr) 76px}.hp-checkout input,.hp-checkout textarea{max-width:100%}.hp-checkout .hp-checkout-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:16px}
 .hp-checkout #checkout-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}.hp-checkout #checkout-details>label,.hp-checkout #checkout-details>input,.hp-checkout #checkout-details>textarea,.hp-checkout #checkout-details>button{grid-column:1/-1}
@@ -197,7 +197,7 @@
       </div>
     </div>
     <div class="footer-bar"></div>
-  </footer></div><script src="/script.js?v=5"></script><script src="/accessibility.js?v=2"></script><script src="/event-checkout.js?v=2"></script><script>
+  </footer></div><script src="/script.js?v=5"></script><script src="/accessibility.js?v=2"></script><script src="/event-checkout.js?v=3"></script><script>
 (async()=>{
   const by=id=>document.getElementById(id),status=by('event-status');
   const slug=location.pathname.split('/').filter(Boolean).pop();
@@ -281,7 +281,8 @@
     by('event-refund').textContent=e.refundPolicy||'Contact the organiser for the refund policy.';
     if(prices.length){const list=by('ticket-prices');for(const ticket of prices){const li=document.createElement('li'),name=document.createElement('span'),price=document.createElement('strong');name.textContent=ticket.name;price.textContent=money.format(ticket.price/100);li.append(name,price);list.append(li)}list.hidden=false}
     const cta=by('get-tickets'),booking=by('booking-status');
-    if(e.soldOut){booking.textContent='Sold out — all tickets are currently unavailable.';if(e.bookingReady&&e.waitlist)setupWaitlist(e);}
+    if(window.HilstonCheckout.resume(e.id,by('event-checkout'))){booking.textContent='Booking status';}
+    else if(e.soldOut){booking.textContent='Sold out — all tickets are currently unavailable.';if(e.bookingReady&&e.waitlist)setupWaitlist(e);}
     else if(e.bookingReady){const top=by('get-tickets-top');const startingPrice=prices.length?Math.min(...prices.map(t=>t.price)):e.fromPrice;if(Number.isInteger(startingPrice))by('event-start-price').textContent='Tickets from '+money.format(startingPrice/100);by('event-primary').hidden=false;cta.hidden=false;top.hidden=false;window.HilstonCheckout.setup(e,[top,cta],by('event-checkout'));booking.textContent='Tickets available';}
     else booking.textContent=e.bookingMessage||'Online booking is currently unavailable.';
     actions(e);status.hidden=true;by('event-detail').hidden=false;
