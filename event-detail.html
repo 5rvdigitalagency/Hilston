@@ -39,7 +39,7 @@
 .hp-checkout{max-width:850px;margin:28px auto;padding:clamp(16px,4vw,32px);background:#f5f4ef;border:1px solid #d7ded4;border-radius:4px;scroll-margin-top:160px;min-width:0}
 .hp-checkout h2:first-child{margin-top:0}.hp-checkout .hp-get-tickets{width:100%;margin-top:16px}
 .hp-checkout .hp-order-lines{padding:0;list-style:none;margin:8px 0 16px}.hp-order-lines li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #d7ded4}.hp-order-lines li span{min-width:0;overflow-wrap:anywhere}.hp-order-lines li strong{white-space:nowrap}
-.hp-checkout .hp-totals dd{white-space:nowrap}.hp-checkout .hp-quantity{grid-template-columns:minmax(0,1fr) 76px}.hp-checkout input,.hp-checkout textarea{max-width:100%}.hp-checkout .hp-checkout-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:16px}
+.hp-checkout .hp-totals dd{white-space:nowrap}.hp-checkout .hp-quantity{grid-template-columns:minmax(0,1fr) 76px}.hp-checkout input,.hp-checkout textarea{max-width:100%}.hp-checkout .hp-checkout-actions{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px;align-items:stretch}.hp-checkout .hp-checkout-actions>button{min-width:0;width:100%;margin:0;padding:12px clamp(8px,2vw,20px);line-height:1.35;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}.hp-checkout #checkout-terms-wrap{margin:16px 0 0}
 .hp-checkout #checkout-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}.hp-checkout #checkout-details>label,.hp-checkout #checkout-details>input,.hp-checkout #checkout-details>textarea,.hp-checkout #checkout-details>button{grid-column:1/-1}
 .hp-checkout #checkout-leave-confirm{margin-top:16px;padding:16px;background:#fff;border:1px solid #8c9f91}.hp-checkout #checkout-leave-confirm .hp-secondary{margin-top:12px}
 .hp-detail :is(button,a,input,textarea):focus-visible{outline:3px solid #285b51;outline-offset:3px}
@@ -197,7 +197,7 @@
       </div>
     </div>
     <div class="footer-bar"></div>
-  </footer></div><script src="/script.js?v=5"></script><script src="/accessibility.js?v=2"></script><script src="/event-checkout.js?v=2"></script><script>
+  </footer></div><script src="/script.js?v=5"></script><script src="/accessibility.js?v=2"></script><script src="/event-checkout.js?v=3"></script><script>
 (async()=>{
   const by=id=>document.getElementById(id),status=by('event-status');
   const slug=location.pathname.split('/').filter(Boolean).pop();
