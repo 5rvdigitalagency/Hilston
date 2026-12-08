@@ -44,6 +44,13 @@
 .hp-checkout #checkout-leave-confirm{margin-top:16px;padding:16px;background:#fff;border:1px solid #8c9f91}.hp-checkout #checkout-leave-confirm .hp-secondary{margin-top:12px}
 .hp-detail :is(button,a,input,textarea):focus-visible{outline:3px solid #285b51;outline-offset:3px}
 @media(max-width:760px){.hp-event-primary{align-items:stretch;flex-direction:column}.hp-event-primary .hp-get-tickets{width:100%}.hp-checkout{scroll-margin-top:104px}.hp-checkout .hp-order-lines li{gap:8px}.hp-checkout #checkout-details{display:block}}
+.hp-detail.hp-checkout-active #event-all-link,.hp-detail.hp-checkout-active #event-primary,.hp-detail.hp-checkout-active .hp-event-actions,.hp-detail.hp-checkout-active #action-status,.hp-detail.hp-checkout-active #share-fallback,.hp-detail.hp-checkout-active #event-image,.hp-detail.hp-checkout-active .hp-detail-grid{display:none!important}
+.hp-detail.hp-checkout-active #event-title,.hp-detail.hp-checkout-active #event-date,.hp-detail.hp-checkout-active #checkout-location{max-width:850px;margin-left:auto;margin-right:auto;text-align:center}
+.hp-detail.hp-checkout-active #event-title{font-size:clamp(28px,4vw,44px);margin-top:0;margin-bottom:12px;line-height:1.2}
+.hp-detail.hp-checkout-active #event-date,.hp-detail.hp-checkout-active #checkout-location{margin-bottom:6px}
+.hp-detail.hp-checkout-active #checkout-location{color:#526155;font-size:.95rem}
+.hp-detail.hp-checkout-active .hp-checkout{margin-top:24px;margin-bottom:0}
+@media(max-width:760px){.hp-detail.hp-checkout-active{padding-top:24px}.hp-detail.hp-checkout-active .hp-checkout{margin-top:20px}}
 </style></head><body><div class="site-wrap"><div class="site-sticky" id="site-sticky">
 
     <!-- ===== HEADER ===== -->
@@ -78,11 +85,12 @@
     </nav>
 
   </div><!-- /site-sticky --><main id="main-content" class="hp-detail">
-  <a href="/event#upcoming-events">← All events</a>
+  <a id="event-all-link" href="/event#upcoming-events">← All events</a>
   <p id="event-status" role="status">Loading event details…</p>
   <article id="event-detail" hidden>
     <h1 id="event-title"></h1>
     <p id="event-date"></p>
+    <p id="checkout-location" hidden></p>
     <div class="hp-event-primary" id="event-primary" hidden>
       <p id="event-start-price"></p>
       <button type="button" id="get-tickets-top" class="hp-get-tickets" aria-expanded="false" aria-controls="event-checkout" hidden>Get event tickets</button>
@@ -197,7 +205,7 @@
       </div>
     </div>
     <div class="footer-bar"></div>
-  </footer></div><script src="/script.js?v=5"></script><script src="/accessibility.js?v=2"></script><script src="/event-checkout.js?v=3"></script><script>
+  </footer></div><script src="/script.js?v=5"></script><script src="/accessibility.js?v=2"></script><script src="/event-checkout.js?v=4"></script><script>
 (async()=>{
   const by=id=>document.getElementById(id),status=by('event-status');
   const slug=location.pathname.split('/').filter(Boolean).pop();
@@ -268,6 +276,7 @@
     const money=new Intl.NumberFormat('en-GB',{style:'currency',currency:e.currency||'GBP'});
     document.title=e.title+' | Hilston Park';by('event-title').textContent=e.title;
     by('event-date').textContent=fmt.format(new Date(e.startsAt));
+    by('checkout-location').textContent=e.location||e.venue||'Location to be confirmed';
     desc(e.description,by('event-description'));
     if(e.imageUrl){const img=by('event-image');img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.src=e.imageUrl}
     fact('Location',e.location||e.venue||'To be confirmed');fact('Starts',fmt.format(new Date(e.startsAt)));
