@@ -49,6 +49,11 @@
       "destination": "/accommodation",
       "permanent": true
     },
+       {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
     { "source": "/blog-school-trip", "destination": "/blog/school-trip-at-hilston-park", "permanent": true },
     { "source": "/blog-accommodation", "destination": "/blog/group-accommodation", "permanent": true },
     { "source": "/blog-team-building", "destination": "/blog/team-building-activities", "permanent": true },
