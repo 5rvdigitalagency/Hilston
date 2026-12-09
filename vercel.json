@@ -60,6 +60,11 @@
       "permanent": true
     },
     {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
       "source": "/blog-school-trip",
       "destination": "/blog/school-trip-at-hilston-park",
       "permanent": true
