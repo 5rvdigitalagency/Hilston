@@ -30,17 +30,6 @@
 
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.hilstonpark.com"
-        }
-      ],
-      "destination": "https://hilstonpark.com/:path*",
-      "permanent": true
-    },
-    {
       "source": "/seo/seo.json",
       "destination": "/seo",
       "permanent": false
