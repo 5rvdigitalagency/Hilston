@@ -38,7 +38,7 @@
         }
       ],
       "destination": "https://hilstonpark.com/:path*",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/seo/seo.json",
