@@ -51,10 +51,17 @@
       "permanent": false
     },
     {
-      "source": "/blogs?page=2",
-      "destination": "/blogs",
-      "permanent": false
-    },
+  "source": "/blogs",
+  "has": [
+    {
+      "type": "query",
+      "key": "page",
+      "value": "2"
+    }
+  ],
+  "destination": "/blogs",
+  "permanent": false
+},
     {
       "source": "/seo/apply-seo.mjs",
       "destination": "/seo",
