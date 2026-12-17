@@ -10,8 +10,24 @@
           "value": "no-store, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "hilston-park.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
+
   "redirects": [
     {
       "source": "/:path*",
@@ -29,9 +45,19 @@
       "destination": "/seo",
       "permanent": false
     },
+     {
+      "source": "https://www.hilstonpark.com/",
+      "destination": "https://hilstonpark.com/",
+      "permanent": false
+    },
     {
       "source": "/seo/seo.schema.json",
       "destination": "/seo",
+      "permanent": false
+    },
+    {
+      "source": "/blogs?page=2",
+      "destination": "/blogs",
       "permanent": false
     },
     {
@@ -180,9 +206,11 @@
       "permanent": true
     }
   ],
+
   "functions": {
     "api/staging-event-page.js": { "includeFiles": "event-detail.html" }
   },
+
   "rewrites": [
     {
       "source": "/event/:slug",
