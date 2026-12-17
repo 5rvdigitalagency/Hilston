@@ -45,11 +45,6 @@
       "destination": "/seo",
       "permanent": false
     },
-     {
-      "source": "https://www.hilstonpark.com/",
-      "destination": "https://hilstonpark.com/",
-      "permanent": false
-    },
     {
       "source": "/seo/seo.schema.json",
       "destination": "/seo",
