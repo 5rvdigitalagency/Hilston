@@ -61,12 +61,11 @@
     { "source": "/blog-thrilling-adventures", "destination": "/blog/thrilling-adventures", "permanent": true }
   ],
   "functions": {
-    "api/staging-event-page.js": { "includeFiles": "event-detail.html" }
+    "api/staging-event-page.js": { "includeFiles": "event-detail.html" },
+    "api/sitemap.js": { "includeFiles": "**/*.html" }
   },
   "rewrites": [
-    {
-      "source": "/event/:slug",
-      "destination": "/api/staging-event-page?slug=:slug"
-    }
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/event/:slug", "destination": "/api/staging-event-page?slug=:slug" }
   ]
 }

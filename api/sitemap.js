@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE = 'https://www.hilston-park.co.uk'; // your real domain
+const SITE = 'https://hilstonpark.com';
 const ROOT = path.join(__dirname, '..');
 
 const SKIP_DIRS = new Set([
@@ -31,7 +31,7 @@ function toUrl(file) {
 
 function getPage(file) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
-  if (/\s/.test(rel)) return null; // skip paths with spaces
+  if (/\s/.test(rel)) return null;
   const html = fs.readFileSync(file, 'utf8');
   if (/<meta\s+name="robots"[^>]*noindex/i.test(html)) return null;
   const m = html.match(/<meta\s+name="date"\s+content="([^"]+)"/i);
