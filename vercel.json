@@ -1,5 +1,5 @@
 {
-  "buildCommand": "python3 scripts/build_sitemap.py",
+  "buildCommand": "npm run build",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
