@@ -1,0 +1,17 @@
+[
+  { "path": "/", "lastmod": "2026-11-13", "priority": 1.0 },
+  { "path": "/about", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/educational", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/accommodation", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/event", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/activity", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/gallery", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/contact", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/blogs", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/visitors", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/legal", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/terms", "lastmod": "2026-11-07", "priority": 0.8 },
+  { "path": "/privacy", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/accessibility", "lastmod": "2026-11-13", "priority": 0.8 },
+  { "path": "/data-complaint", "lastmod": "2026-11-13", "priority": 0.6 }
+]
