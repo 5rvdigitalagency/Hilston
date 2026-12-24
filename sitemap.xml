@@ -1,183 +1,153 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hilstonpark.com/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>1.0000</priority>
+    <loc>https://www.hilston-park.co.uk/about</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/about</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/accessibility</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/educational</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/accommodation</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/accommodation</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/activity</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/event</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/blog/adventure-activities-school-groups</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/activity</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/blog/adventure-at-hilston-park</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/gallery</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/blog/corporate-events-outdoor-ideas</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/contact</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/blog/corporate-team-building-events</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blogs</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/blog/discover-your-inner-adventure</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/visitors</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/blog/early-bird-school-trip-booking</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/legal</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/blog/group-accommodation</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/terms</loc>
-    <lastmod>2026-11-07</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/blog/hilston-park-school-residential-trips</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/privacy</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/blog/holiday-accommodation-group-stays</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/accessibility</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.8000</priority>
+    <loc>https://www.hilston-park.co.uk/blog/inspiring-young-minds-outdoor-learning</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/school-trip-catering-dietary-options</loc>
-    <lastmod>2026-05-28</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/memorable-adventure-school-trip</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/school-trip-at-hilston-park</loc>
-    <lastmod>2026-05-28</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/multi-generational-family-holiday-wales</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/why-schools-choose-hilston-park</loc>
-    <lastmod>2026-05-28</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/nature-based-learning-school-trips</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/planning-outdoor-team-building-events</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/outdoor-activities-for-children-lack-confidence</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/raft-building-activities</loc>
-    <lastmod>2026-09-03</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/outdoor-education-for-schools</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/group-accommodation</loc>
-    <lastmod>2026-05-28</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/outdoor-team-building-venue</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/team-building-activities</loc>
-    <lastmod>2026-05-28</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/planning-multi-activity-holiday</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/wye-valley-estate</loc>
-    <lastmod>2026-05-28</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/planning-outdoor-team-building-events</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/adventure-activities-school-groups</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/raft-building-activities</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/thrilling-adventures</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/residential-education-centre-wales</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/early-bird-school-trip-booking</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/residential-school-trips</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/adventure-at-hilston-park</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/school-activity-centres-wales</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/outdoor-team-building-venue</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/school-adventure-experience</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/teamwork-collaboration-activities</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/school-residential-trips-Wales</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/discover-your-inner-adventure</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/school-trip-at-hilston-park</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/outdoor-education-for-schools</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/school-trip-catering-dietary-options</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/memorable-adventure-school-trip</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/team-building-activities</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/corporate-team-building-events</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/teamwork-collaboration-activities</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/nature-based-learning-school-trips</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/thrilling-adventures</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/inspiring-young-minds-outdoor-learning</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/why-choose-school-activity-centre-wales</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/blog/school-adventure-experience</loc>
-    <lastmod>2026-06-16</lastmod>
-    <priority>0.6400</priority>
+    <loc>https://www.hilston-park.co.uk/blog/why-outdoor-learning-matters</loc>
   </url>
   <url>
-    <loc>https://hilstonpark.com/data-complaint</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.6000</priority>
+    <loc>https://www.hilston-park.co.uk/blog/why-schools-choose-hilston-park</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/blog/wye-valley-estate</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/blogs</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/contact</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/data-complaint</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/educational</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/event</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/future-developments</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/gallery</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/legal</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/privacy</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/reviews-testimonials</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/terms</loc>
+  </url>
+  <url>
+    <loc>https://www.hilston-park.co.uk/visitors</loc>
   </url>
 </urlset>
