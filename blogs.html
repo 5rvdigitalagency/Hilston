@@ -14,7 +14,27 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Hilston Park Blog | School Trips & Group Stays in Wales">
     <meta name="twitter:description" content="Read the Hilston Park blog for school trip planning guides, outdoor activity ideas, group stays and team building tips from our Wye Valley estate in Wales.">
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hilstonpark.com/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://hilstonpark.com/blogs"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I make an enquiry?","acceptedAnswer":{"@type":"Answer","text":"You can make an enquiry by completing the contact form on our website or by contacting our team directly."}},{"@type":"Question","name":"How long does it take to receive a reply?","acceptedAnswer":{"@type":"Answer","text":"Our team aims to respond to all enquiries as quickly as possible during business hours."}},{"@type":"Question","name":"Can I enquire about group bookings?","acceptedAnswer":{"@type":"Answer","text":"Yes. We welcome enquiries for schools, corporate groups, families, and private events."}},{"@type":"Question","name":"Can I request more information before booking?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our team is happy to answer your questions and provide additional information before you make a booking."}},{"@type":"Question","name":"Can I contact Hilston Park for general enquiries?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can contact us with any questions about our activities, accommodation, educational visits, events, or facilities."}}]}]</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://hilstonpark.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blogs",
+      "item": "https://hilstonpark.com/blogs"
+    }
+  ]
+}
+</script>
+
   <!-- seo:end -->
 
 
@@ -492,6 +512,44 @@
 
 
     <div class="blog-grid">
+                        <div class="blog-card-item" data-cat="Accommodation">
+        <article class="blog-card">
+          <div class="blog-card-img">
+            <span class="cat-tag accommodation card-cat-tag">Accommodation
+              </span>
+            <img src="/images/room-large-double.jpg" alt="Outdoor team-building activities featuring tyres, wooden pallets and obstacle course equipment arranged across an open field." loading="lazy">
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <time class="post-date" datetime="2026-06-16">29 Dec 2026</time>
+              <span class="read-time">6 min read</span>
+            </div>
+            <h3>Looking for a Place to Stay? Discover Hilston Park</h3>
+            <p>Discover group and family stays at Hilston Park near Monmouth, with the Manor House, Courtyard Rooms and Gatehouse set in the beautiful Welsh countryside.</p>
+            <a href="/blog/where-to-stay-hilston-park" class="blog-read-more">Read More &rarr;</a>
+          </div>
+        </article>
+      </div>
+                       <div class="blog-card-item" data-cat="Education">
+        <article class="blog-card">
+          <div class="blog-card-img">
+            <span class="cat-tag accommodation card-cat-tag">Education
+              </span>
+            <img src="/images/edu-group.jpg" alt="Outdoor team-building activities featuring tyres, wooden pallets and obstacle course equipment arranged across an open field." loading="lazy">
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <time class="post-date" datetime="2026-06-16">18 Dec 2026</time>
+              <span class="read-time">6 min read</span>
+            </div>
+            <h3>Beyond the Classroom: Your Wales School Residential Starts Here</h3>
+            <p>Plan your school residential with confidence, from booking timelines and a sample itinerary to kit lists, safety questions and tips for including every pupil.</p>
+            <a href="/blog/school-residential-planner-itinerary" class="blog-read-more">Read More &rarr;</a>
+          </div>
+        </article>
+      </div>
+      
+
                        <div class="blog-card-item" data-cat="Events">
         <article class="blog-card">
           <div class="blog-card-img">
@@ -1173,7 +1231,7 @@
         <span class="faq-label">FAQ</span>
         <h2 class="heading-display">Frequently<br>Asked<br>Questions</h2>
       </div>
-      <div class="accordion">
+      <div class="accordion" id="blog-faq">
         <div class="accordion-item">
           <h3 class="accordion-heading"><button class="accordion-btn">
               <span class="acc-question">What happens after I submit an enquiry?</span>
@@ -1294,6 +1352,43 @@
 <script src="script.js?v=5"></script>
 
   <script src="accessibility.js?v=2"></script>
+<script>
+(function () {
+  const section = document.getElementById('blog-faq');
+  if (!section) return;
 
+  // Accordion toggle
+  section.querySelectorAll('.accordion-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.accordion-item');
+      const open = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  // Build FAQ schema from the visible accordion
+  const clean = el => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+
+  const faqs = Array.from(section.querySelectorAll('.accordion-item')).map(item => ({
+    question: clean(item.querySelector('.acc-question')),
+    answer: clean(item.querySelector('.accordion-body'))
+  })).filter(f => f.question && f.answer);
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer }
+    }))
+  };
+
+  const script = document.createElement('script');
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify(schema, null, 2).replace(/</g, '\\u003c');
+  document.head.appendChild(script);
+})();
+</script>
 </body>
 </html>
